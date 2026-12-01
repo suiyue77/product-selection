@@ -31,3 +31,7 @@ Rollback: remove git.deploymentEnabled from vercel.json in a reviewed PR; all br
 ## Astro integration
 
 All route, date, price and Agent reader checks remain mandatory. All 12 routes now use native Astro entries and a shared layout; the Agent route wraps its generated allowlisted projection. Use npm ci, npm run check and python3 scripts/validate_site.py for type/build and deterministic built-output validation, and npm run test:browser for local browser regression. The exact-SHA browser acceptance lane remains opt-in.
+
+## Recurring engineering and performance review
+
+Every **30 calendar days**, review current reliability, duplicated work, loading and interaction performance, media transfer, and build/maintenance costs; every **90 days**, deepen the review with representative user journeys and comparable measurements. Investigate confirmed regressions promptly. Implement only evidence-backed improvements; preserve content accuracy, accessibility, privacy, existing tests and release gates. Record measured results (or a justified no-change outcome) and next review date separately from delivered changes. Do not force code changes, new dependencies, hosted builds or deployments merely to satisfy the cadence.
