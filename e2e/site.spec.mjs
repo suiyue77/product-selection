@@ -124,7 +124,7 @@ test('Hong Kong purchase-first defaults, filters, URL and disclosures',async({pa
   await expect(page.locator('#official-guide')).not.toHaveAttribute('open','');
   await expect(page.locator('#other-channels')).not.toHaveAttribute('open','');
   const first=await page.locator('.shop:visible').first().boundingBox();
-  expect(first.y).toBeLessThan(info.project.name.endsWith('mobile')?650:540);
+  expect(first.y).toBeLessThan(info.project.use.viewport?.width===440?650:540);
   await info.attach('default-shopping',{body:await page.screenshot({fullPage:false}),contentType:'image/png'});
   await page.locator('#stock-filter').selectOption('in');
   await expect(page.locator('.shop:visible')).toHaveCount(2);

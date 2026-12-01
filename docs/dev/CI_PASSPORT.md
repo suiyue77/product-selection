@@ -21,7 +21,7 @@ The pull-request workflow checks out the exact PR head SHA before validation. Th
 
 ## Site design acceptance
 
-The required cheap gate includes the source/date contract and its negative fixtures. For a sitewide design change, additionally dispatch `Repository CI` on the reviewed branch with `browser=true` and its full `expected_sha`. `Site design browser acceptance` checks 12 routes in both engines, both themes and desktop/440px viewports, including interactive states. It is an explicit 20-minute lane with 3-day screenshots/JSON artifacts. The default PR gate remains browser-free and required; no ruleset or deployment setting changes are implied.
+The required cheap gate includes the source/date contract and its negative fixtures. For a sitewide design change, additionally dispatch `Repository CI` on the reviewed branch with `browser=true` and its full `expected_sha`. `Site design browser acceptance` checks all built routes in the [three primary device/browser profiles](SITE_STANDARDS.md) and both themes, including interactive states. It is an explicit 20-minute lane with 3-day screenshots/JSON artifacts. The default PR gate remains browser-free and required; no ruleset or deployment setting changes are implied.
 
 ## Cross-account qualification
 
