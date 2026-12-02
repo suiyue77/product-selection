@@ -312,12 +312,18 @@ async function interactions(page, route, record) {
   }
 }
 
+const profiles = [
+  { name: 'desktop', engine: 'chromium', viewport: { width: 1440, height: 900 } },
+  { name: 'tablet', engine: 'webkit', viewport: { width: 1376, height: 1032 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+  { name: 'phone', engine: 'webkit', viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
+];
 try {
-  for (const engine of ['chromium','webkit']) {
-    const browser = await playwright[engine].launch();
+  for (const { name, engine, ...options } of profiles) {
+    const browser = await playwright[engine].launch(engine === 'chromium' && !process.env.CI ? { channel: 'chrome' } : {});
+    const { width } = options.viewport;
     try {
-      for (const width of [1440,440]) for (const colorScheme of ['light','dark']) {
-        const context = await browser.newContext({ viewport: { width, height: width === 440 ? 956 : 1000 }, deviceScaleFactor: width === 440 ? 3 : 1, isMobile: width === 440, hasTouch: width === 440, colorScheme, reducedMotion: 'reduce' });
+      for (const colorScheme of ['light','dark']) {
+        const context = await browser.newContext({ ...options, colorScheme, reducedMotion: 'reduce' });
         await context.route('**/*', request => request.request().url().startsWith(baseURL + '/') ? request.continue() : request.abort());
         try {
           for (const route of routes) {
@@ -325,7 +331,7 @@ try {
             page.setDefaultTimeout(10_000);
             page.on('pageerror', error => errors.push(error.message));
             const label = `${engine}-${width}-${colorScheme}-${route === '/' ? 'home' : route.replaceAll('/','_')}`;
-            const record = { route, engine, width, colorScheme, sha, states: [] };
+            const record = { route, engine, profile: name, viewport: options.viewport, width, colorScheme, sha, states: [] };
             try {
               const response = await page.goto(baseURL + route, { waitUntil: 'networkidle' });
               assert.equal(response.status(), 200, label + ' HTTP');
@@ -359,7 +365,7 @@ try {
     } finally { await browser.close(); }
   }
 } finally {
-  await writeFile(join(output, 'results.json'), JSON.stringify({ sha, routes, viewports: ['1440x1000','440x956@3x'], engines: ['chromium','webkit'], receipts, failures }, null, 2) + '\n');
+  await writeFile(join(output, 'results.json'), JSON.stringify({ sha, routes, profiles, receipts, failures }, null, 2) + '\n');
   await new Promise(resolve => server.close(resolve));
 }
 assert.deepEqual(failures, [], 'Every actual route, theme, viewport and interaction must pass');
