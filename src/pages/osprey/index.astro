@@ -1,6 +1,8 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import MainContent from "../../components/MainContent.astro";
+import stock from "../../data/osprey-hk-stock.json";
+const stockDate=stock.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Number(m)+"月"+Number(d)+"日");
 ---
 <SiteLayout lang="zh-CN">
 <Fragment slot="head">
@@ -72,6 +74,17 @@ input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;margin-t
 @media(max-width:700px){.wish-columns,.wish-scenario{grid-template-columns:1fr}.wish-group,.wish-scenario{padding:var(--space-4)}}
 
 
+/* Hikelite model comparison: preserve the shared page tokens and local scroll. */
+.hikelite-comparison{scroll-margin-top:var(--space-6)}
+.hikelite-comparison .wish-group p{margin:var(--space-3) 0 0;color:var(--muted);font-size:var(--text-small)}
+.hikelite-comparison .wish-group strong{color:var(--text)}
+.hikelite-matrix{overflow-x:auto;margin:var(--space-5) 0;max-width:100%;border:1px solid var(--line);border-radius:18px}
+.hikelite-matrix:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.hikelite-matrix table{border-collapse:collapse;width:100%;min-width:var(--width-table);font-size:var(--text-small);text-align:left}
+.hikelite-matrix th,.hikelite-matrix td{padding:var(--space-4);border-bottom:1px solid var(--line);vertical-align:top}
+.hikelite-matrix thead th{background:var(--soft);color:var(--text)}
+.hikelite-matrix tbody tr:last-child>*{border-bottom:0}
+.hikelite-comparison .wish-note{font-size:var(--text-caption);color:var(--muted);margin:var(--space-3) 0 var(--space-5)}
 </style>
 </Fragment>
 
@@ -117,6 +130,51 @@ input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;margin-t
 </div>
 <p class="wish-note"><strong>当前重点候选：</strong>2026 新款 Hikelite 26 / 28 普通黑色，不要求限定版。<a href="/osprey/hong-kong/">查看香港门店库存与优惠</a>；仍需实际试背和确认购买。</p>
 <p class="wish-note">选购原则：下面的型号仅是按用途找到的研究候选，不表示已经通过背负、通风或 MacBook 尺寸检查。最终仍要带着实际物品试装、负重试背。</p>
+</section>
+
+<section class="panel hikelite-comparison" id="hikelite-compare" aria-labelledby="hikelite-compare-heading">
+<div class="eyebrow">2026 S26 · RAVEN BLACK</div>
+<h2 id="hikelite-compare-heading">Hikelite 26 与 28，怎么选？</h2>
+<p><strong>核心差别不只是 2 L 容量，而是背负系统。</strong> 26 更轻；28 提供可调背长和更完整的承重腰带。两款都有悬空网背和支撑框架，最终舒适度仍要负重试背。</p>
+<div class="wish-columns">
+<section class="wish-group" aria-labelledby="hikelite-26-heading">
+<div class="wish-kicker">轻量 · 通勤与轻徒步</div>
+<h3 id="hikelite-26-heading">Hikelite 26</h3>
+<p><strong>26 L · 820 g</strong></p>
+<p>轻量织带腰带配衬垫侧翼，适合优先减少自重、日常轻负重的人。</p>
+<p><a href="https://www.osprey.com/gb/hikelite-26-s26?colour=Raven+Black&amp;size=One+Size" target="_blank" rel="noopener noreferrer">26 官方规格及外观 ↗</a></p>
+</section>
+<section class="wish-group" aria-labelledby="hikelite-28-heading">
+<div class="wish-kicker">更强支撑 · 较重负载</div>
+<h3 id="hikelite-28-heading">Hikelite 28</h3>
+<p><strong>28 L · 990 g</strong></p>
+<p>滑动式背长调节、衬垫承重腰带和腰带口袋，更适合全天徒步或较重的日常负载。</p>
+<p><a href="https://www.osprey.com/gb/hikelite-28-s26" target="_blank" rel="noopener noreferrer">28 官方规格及外观 ↗</a></p>
+</section>
+</div>
+<div class="hikelite-matrix" tabindex="0" role="region" aria-label="Hikelite 26 与 28 参数对比，可横向滚动">
+<table>
+<thead><tr><th scope="col">对比项</th><th scope="col">Hikelite 26</th><th scope="col">Hikelite 28</th></tr></thead>
+<tbody>
+<tr><th scope="row">容量</th><td>26 L</td><td>28 L（+2 L，约 8%）</td></tr>
+<tr><th scope="row">空包重量</th><td>820 g</td><td>990 g（+170 g，约 21%）</td></tr>
+<tr><th scope="row">外部尺寸（高×宽×深）</th><td>50 × 30 × 27 cm</td><td>52 × 32 × 30 cm</td></tr>
+<tr><th scope="row">官方建议负重</th><td>2–9 kg</td><td>2–11 kg</td></tr>
+<tr><th scope="row">背长调节</th><td>官方未列滑动调节机构</td><td>滑动式背长调节</td></tr>
+<tr><th scope="row">腰带</th><td>织带＋衬垫侧翼</td><td>透气衬垫腰带、ErgoPull 收紧系统</td></tr>
+<tr><th scope="row">腰带口袋</th><td>官方未列腰带口袋</td><td>有</td></tr>
+<tr><th scope="row">透气背板 / 框架</th><td>AirSpeed / LightWire</td><td>AirSpeed / LightWire</td></tr>
+<tr><th scope="row">防雨罩</th><td>包含</td><td>包含</td></tr>
+<tr><th scope="row">主面料 / 底部</th><td>210D / 420D 再生尼龙</td><td>210D / 420D 再生尼龙</td></tr>
+<tr><th scope="row">HOWA 历史报价</th><td><a href={stock.stores.howa["26"].url} target="_blank" rel="noopener noreferrer">HK${stock.stores.howa["26"].price.toLocaleString("en-US")}</a></td><td><a href={stock.stores.howa["28"].url} target="_blank" rel="noopener noreferrer">HK${stock.stores.howa["28"].price.toLocaleString("en-US")}</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="wish-note">规格依据：上方两款 Osprey 2026 新季官方页面。HOWA 报价来自 <time datetime={stock.checkedAt}>{stockDate}</time> 的香港库存记录，不代表当前黑色库存或实时售价。<a href="/osprey/hong-kong/">查看香港库存与优惠 →</a></p>
+<div class="wish-scenario">
+<div><div class="wish-kicker">选择建议</div><h3>先试背，再决定</h3></div>
+<p>通勤、城市旅行和轻量徒步优先试 26；长时间负重或携带较重装备优先试 28。若 28 的背长调节和腰带能显著减轻肩部压力，就不必为了少 170 g 而选 26。用实际电脑内胆、水杯和其他随身物品试装，两款都不保证具有专用电脑防护。</p>
+</div>
 </section>
 
 <section class="panel" aria-labelledby="scenario-heading">
