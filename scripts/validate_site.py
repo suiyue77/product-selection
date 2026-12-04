@@ -507,6 +507,10 @@ def validate_fleece() -> None:
     assert target["hkPrice"] is None and target["storeStock"] == "unknown"
     for fragment in (target["style"], target["hkId"], target["url"], target["cnUrl"], "Bone", "L", data["checkedAt"]):
         require(fleece, fragment, "dated Sojourn evidence")
+    market = target["marketCheck"]
+    assert market["checkedAt"] >= data["checkedAt"]
+    for fragment in (market["checkedAt"], market["timeZone"], "四地购买线索", "尚未证实 L 码可下单", "未确认香港曾销售骨白抓绒版", "Warpstreme", market["hkWarpstreme"]["url"], market["us"]["url"], market["us"]["listingUrl"], market["jp"]["url"]):
+        require(fleece, fragment, "dated regional Sojourn evidence")
     assert len(data["patagonia"]) == 6
     assert len({p["id"] for p in data["patagonia"]}) == 6
     for product in data["patagonia"]:

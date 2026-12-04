@@ -32,6 +32,29 @@
       "outletUrl": "https://www.lululemon.com.hk/en-hk/stores?storeId=40108",
       "outletPhone": "2650 0729",
       "contactUrl": "https://www.lululemon.com.hk/en-hk/content/contact-us/contact-us.html"
+    },
+    "marketCheck": {
+      "checkedAt": "2026-12-03",
+      "timeZone": "PT",
+      "mainlandFinding": "官网明确显示 LM3EW9S、骨白/骨白，并列出 L 码及购买入口。页面的余量有限提示并非该尺码的独立库存证据；L 码尚未确认。",
+      "hkFinding": "抓绒版商品页显示整款售罄；未确认香港曾销售骨白抓绒版，实体门店 Bone / L 库存未知。",
+      "hkWarpstreme": {
+        "priceHkd": 1180,
+        "url": "https://www.lululemon.com.hk/zh-hk/p/sojourn-%E5%A4%96%E5%A5%97/158343627.html",
+        "finding": "普通 Sojourn 外套使用四面弹力 Warpstreme，非拉绒内里版。此链接的公开文本没有确认当前颜色，不作为骨白抓绒款库存证据。"
+      },
+      "us": {
+        "priceUsd": 99,
+        "regularPriceUsd": 148,
+        "url": "https://shop.lululemon.com/p/sojourn-fleece-lined-knit-jacket/w177zk5q1o?color=4780",
+        "listingUrl": "https://shop.lululemon.com/c/men-fleece-coats-and-jackets/n1h1v9zir5y/",
+        "finding": "官方抓绒目录列出 Black/Black 同款减价；未找到 Bone / L 的购买入口。黑色 L 码库存也未确认，商品页标注 Final sale。"
+      },
+      "jp": {
+        "regularVersionPriceJpy": 20800,
+        "url": "https://www.lululemon.co.jp/ja-jp/c/sale-1/warpstreme",
+        "finding": "日本官网 Warpstreme 目录列出普通 Sojourn ジャケット，未找到目标拉绒版。未找到不等于全国无货。"
+      }
     }
   },
   "patagonia": [
