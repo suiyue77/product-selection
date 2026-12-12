@@ -195,7 +195,23 @@ async function interactions(page, route, record) {
   };
   await openDetails(page);
   await capture('expanded-disclosures');
-  if (route === '/osprey/') {
+  if (route === '/') {
+    const ratios = await page.locator('.card .meta').evaluateAll(labels => {
+      function luminance(color) {
+        const rgb = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+        if (!rgb) throw new Error('Expected an opaque card color, got ' + color);
+        const [r, g, b] = rgb.slice(1).map(channel => Number(channel) / 255)
+          .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+        return .2126 * r + .7152 * g + .0722 * b;
+      }
+      return labels.map(label => {
+        const ink = luminance(getComputedStyle(label).color);
+        const card = luminance(getComputedStyle(label.closest('.card')).backgroundColor);
+        return (Math.max(ink, card) + .05) / (Math.min(ink, card) + .05);
+      });
+    });
+    assert.ok(ratios.length && ratios.every(ratio => ratio >= 4.5), 'Decision metadata contrast: ' + ratios);
+  } else if (route === '/osprey/') {
     for (const choice of ['daily','hike','travel','trek']) {
       await page.locator(`[data-choice="${choice}"]`).click();
       await capture('use-case-' + choice);
@@ -231,6 +247,14 @@ async function interactions(page, route, record) {
     assert.ok((await page.locator('.leaflet-popup-content').innerText()).includes('28 L'));
     await capture('default-candidate-popup');
   } else if (route === '/fleece/') {
+    // External images are blocked here. Each product must still have a visible, named link.
+    const products = page.locator('.product-head > a');
+    assert.equal(await products.count(), 7);
+    for (const product of await products.all()) {
+      await product.scrollIntoViewIfNeeded();
+      await product.filter({ hasText: '查看商品' }).waitFor();
+      assert.ok(await product.isVisible());
+    }
     for (const use of ['hike','wind','light','cozy','daily']) {
       await page.locator('[data-use="'+use+'"]').click();
       assert.ok(await page.locator('[data-result="'+use+'"]').isVisible());
