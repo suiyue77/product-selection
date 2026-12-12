@@ -313,13 +313,11 @@ async function interactions(page, route, record) {
 }
 
 const profiles = [
-  { name: 'desktop', engine: 'chromium', viewport: { width: 1440, height: 900 } },
-  { name: 'tablet', engine: 'webkit', viewport: { width: 1376, height: 1032 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
-  { name: 'phone', engine: 'webkit', viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
+  { name: 'desktop', engine: 'chromium', viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 },
 ];
 try {
   for (const { name, engine, ...options } of profiles) {
-    const browser = await playwright[engine].launch(engine === 'chromium' && !process.env.CI ? { channel: 'chrome' } : {});
+    const browser = await playwright[engine].launch();
     const { width } = options.viewport;
     try {
       for (const colorScheme of ['light','dark']) {

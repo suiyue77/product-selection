@@ -22,6 +22,6 @@ const approved=new Set([...routes.map(page=>page.file),...assets()]);
 for(const file of built)assert.ok(approved.has(file)||/^_astro\/[^/]+\.css$/.test(file),'Unexpected output: '+file);
 for(const file of assets())assert.deepEqual(read(file),fs.readFileSync(file),'Asset changed: '+file);
 const reader=fs.readFileSync('agent/index.html','utf8');
-const body=reader.match(/<body[^>]*>([\s\S]*?)<\/body>/i)[1].replace('<main class="wrap">','<main id="main" class="wrap">');
+const body=reader.match(/<body[^>]*>([\s\S]*?)<\/body>/i)[1].replace('<main class="wrap">','<main id="main" tabindex="-1" class="wrap">');
 assert.ok(read('agent/index.html').toString().includes(body),'Generated reader body changed');
 console.log('Verified '+routes.length+' native Astro routes, single shared design owner, approved assets and exact reader projection.');
