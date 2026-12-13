@@ -344,10 +344,13 @@ try {
     const browser = await playwright[engine].launch();
     const { width } = options.viewport;
     try {
-      for (const colorScheme of ['light','dark']) {
+      // Run one isolated context per theme. Drain both before closing the browser,
+      // even if setup, a negative fixture or teardown fails in one context.
+      const themes = ['light', 'dark'];
+      const outcomes = await Promise.allSettled(themes.map(async colorScheme => {
         const context = await browser.newContext({ ...options, colorScheme, reducedMotion: 'reduce' });
-        await context.route('**/*', request => request.request().url().startsWith(baseURL + '/') ? request.continue() : request.abort());
         try {
+          await context.route('**/*', request => request.request().url().startsWith(baseURL + '/') ? request.continue() : request.abort());
           for (const route of routes) {
             const page = await context.newPage(), errors = [];
             page.setDefaultTimeout(10_000);
@@ -383,7 +386,11 @@ try {
           assert.equal(bad.probes.readingWidth.after, bad.probes.readingWidth.before, 'bad main width is detected');
           await fixture.close();
         } finally { await context.close(); }
-      }
+      }));
+      // Preserve the serial report order independent of page completion timing.
+      receipts.sort((a, b) => themes.indexOf(a.colorScheme) - themes.indexOf(b.colorScheme));
+      const rejected = outcomes.filter(result => result.status === 'rejected');
+      if (rejected.length) throw new AggregateError(rejected.map(result => result.reason), 'Theme checks failed');
     } finally { await browser.close(); }
   }
 } finally {
