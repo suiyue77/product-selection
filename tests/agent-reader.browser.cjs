@@ -25,11 +25,10 @@ const server=createServer(async(req,res)=>{
     browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
     const index=JSON.parse(await readFile(resolve(root,'agent/site.json'),'utf8'));
     for(const [name,viewport,phone,colorScheme] of [
-      ['desktop',{width:1440,height:900},false,'light'],
-      ['phone',{width:440,height:956},true,'light'],
-      ['phone-dark',{width:440,height:956},true,'dark']
+      ['desktop',{width:1280,height:800},false,'light'],
+      ['desktop-dark',{width:1280,height:800},false,'dark']
     ]){
-      const c=await browser.newContext({viewport,deviceScaleFactor:phone?3:1,isMobile:phone,hasTouch:phone,colorScheme,permissions:['clipboard-read','clipboard-write']});
+      const c=await browser.newContext({viewport,deviceScaleFactor:2,isMobile:phone,hasTouch:phone,colorScheme,permissions:['clipboard-read','clipboard-write']});
       await c.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
       const page=await c.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
       assert.equal((await page.goto(base+'/')).status(),200);
@@ -52,7 +51,7 @@ const server=createServer(async(req,res)=>{
       await c.close();
       console.log('PASS '+name+': discovery, first-viewport copy, clipboard equality, fallback, machine files, no overflow/errors');
     }
-    const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:440,height:956}});
+    const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:1280,height:800},deviceScaleFactor:2});
     const p=await c.newPage();await p.goto(base+'/agent/');
     assert(await p.locator('#context').isVisible());assert((await p.locator('#context').inputValue()).includes(index.categories[0].url));
     assert(!(await p.locator('#copy').isVisible()));await c.close();

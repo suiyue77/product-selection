@@ -63,6 +63,12 @@ document.querySelectorAll('[data-use]').forEach(button=>button.addEventListener(
   document.querySelectorAll('[data-use]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   document.querySelectorAll('[data-result]').forEach(result=>result.hidden=result.dataset.result!==button.dataset.use);
 }));
-document.querySelectorAll('.product-photo').forEach(image=>image.addEventListener('error',()=>{image.hidden=true}));
+document.querySelectorAll('.product-photo').forEach(image=>{
+  function showProductLink() {
+    image.replaceWith('查看商品');
+  }
+  image.addEventListener('error',showProductLink,{once:true});
+  if(image.complete && !image.naturalWidth) showProductLink();
+});
 </script>
 </SiteLayout>

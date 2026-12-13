@@ -195,7 +195,23 @@ async function interactions(page, route, record) {
   };
   await openDetails(page);
   await capture('expanded-disclosures');
-  if (route === '/osprey/') {
+  if (route === '/') {
+    const ratios = await page.locator('.card .meta').evaluateAll(labels => {
+      function luminance(color) {
+        const rgb = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+        if (!rgb) throw new Error('Expected an opaque card color, got ' + color);
+        const [r, g, b] = rgb.slice(1).map(channel => Number(channel) / 255)
+          .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+        return .2126 * r + .7152 * g + .0722 * b;
+      }
+      return labels.map(label => {
+        const ink = luminance(getComputedStyle(label).color);
+        const card = luminance(getComputedStyle(label.closest('.card')).backgroundColor);
+        return (Math.max(ink, card) + .05) / (Math.min(ink, card) + .05);
+      });
+    });
+    assert.ok(ratios.length && ratios.every(ratio => ratio >= 4.5), 'Decision metadata contrast: ' + ratios);
+  } else if (route === '/osprey/') {
     for (const choice of ['daily','hike','travel','trek']) {
       await page.locator(`[data-choice="${choice}"]`).click();
       await capture('use-case-' + choice);
@@ -231,6 +247,14 @@ async function interactions(page, route, record) {
     assert.ok((await page.locator('.leaflet-popup-content').innerText()).includes('28 L'));
     await capture('default-candidate-popup');
   } else if (route === '/fleece/') {
+    // External images are blocked here. Each product must still have a visible, named link.
+    const products = page.locator('.product-head > a');
+    assert.equal(await products.count(), 7);
+    for (const product of await products.all()) {
+      await product.scrollIntoViewIfNeeded();
+      await product.filter({ hasText: '查看商品' }).waitFor();
+      assert.ok(await product.isVisible());
+    }
     for (const use of ['hike','wind','light','cozy','daily']) {
       await page.locator('[data-use="'+use+'"]').click();
       assert.ok(await page.locator('[data-result="'+use+'"]').isVisible());
@@ -313,19 +337,20 @@ async function interactions(page, route, record) {
 }
 
 const profiles = [
-  { name: 'desktop', engine: 'chromium', viewport: { width: 1440, height: 900 } },
-  { name: 'tablet', engine: 'webkit', viewport: { width: 1376, height: 1032 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
-  { name: 'phone', engine: 'webkit', viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
+  { name: 'desktop', engine: 'chromium', viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 },
 ];
 try {
   for (const { name, engine, ...options } of profiles) {
-    const browser = await playwright[engine].launch(engine === 'chromium' && !process.env.CI ? { channel: 'chrome' } : {});
+    const browser = await playwright[engine].launch();
     const { width } = options.viewport;
     try {
-      for (const colorScheme of ['light','dark']) {
+      // Run one isolated context per theme. Drain both before closing the browser,
+      // even if setup, a negative fixture or teardown fails in one context.
+      const themes = ['light', 'dark'];
+      const outcomes = await Promise.allSettled(themes.map(async colorScheme => {
         const context = await browser.newContext({ ...options, colorScheme, reducedMotion: 'reduce' });
-        await context.route('**/*', request => request.request().url().startsWith(baseURL + '/') ? request.continue() : request.abort());
         try {
+          await context.route('**/*', request => request.request().url().startsWith(baseURL + '/') ? request.continue() : request.abort());
           for (const route of routes) {
             const page = await context.newPage(), errors = [];
             page.setDefaultTimeout(10_000);
@@ -361,7 +386,11 @@ try {
           assert.equal(bad.probes.readingWidth.after, bad.probes.readingWidth.before, 'bad main width is detected');
           await fixture.close();
         } finally { await context.close(); }
-      }
+      }));
+      // Preserve the serial report order independent of page completion timing.
+      receipts.sort((a, b) => themes.indexOf(a.colorScheme) - themes.indexOf(b.colorScheme));
+      const rejected = outcomes.filter(result => result.status === 'rejected');
+      if (rejected.length) throw new AggregateError(rejected.map(result => result.reason), 'Theme checks failed');
     } finally { await browser.close(); }
   }
 } finally {

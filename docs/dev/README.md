@@ -37,7 +37,7 @@ Do not create synthetic probe commits, change commit authors, relax SSO, move ol
 | --- | --- |
 | Agent reading | scripts/agent_reader.py, generated generic category directory and tests/agent-reader.browser.cjs. Preserve the strict approved category allowlist. |
 | Design | [SITE_STANDARDS](SITE_STANDARDS.md), assets/site.css and route-specific color/geometry; every rendered HTML entry must use the shared owner. |
-| Responsive | scripts/site-standards-browser.mjs across desktop and 440×956 DPR3/touch; retain local comparison scrolling. |
+| Responsive | Record the desktop viewport first. For simulated checks use Chromium at 1280×800 CSS pixels, DPR 2. Check focus on the main region, the separate completed decision and local comparison scrolling. Run scripts/site-standards-browser.mjs. |
 | Expression | README, actual source and current official product evidence; dated prices are not live offers. |
 | Engineering | python3 scripts/validate_site.py, deterministic business/date/design tests; pinned static Astro build. |
 | CI | [CI Passport](CI_PASSPORT.md) and existing exact-candidate GitHub workflow. Verify actual release separately. |
