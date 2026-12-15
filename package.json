@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "node scripts/prepare-public.mjs && astro dev",
     "build": "node scripts/prepare-public.mjs && astro build && node scripts/check-build.mjs",
-    "check": "npm run build && astro check",
+    "check": "npm run build && astro check && node --test tests/vercel-ignore-build.test.mjs",
+    "test:vercel-ignore": "node --test tests/vercel-ignore-build.test.mjs",
     "preview": "astro preview",
     "test:browser": "npm run build && playwright test"
   },
