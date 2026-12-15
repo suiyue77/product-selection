@@ -479,7 +479,7 @@ def validate_actual_purchase_route() -> None:
 
 
 def validate_vercel_git_deployment_policy() -> None:
-    """Keep main and normal PR previews; opt out only from named local-iteration branches."""
+    """Keep main and normal PR previews; skip only wip/scratch and production builds with non-deploy paths."""
     config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
     expected = {"main": True, "wip/**": False, "scratch/**": False}
     if config.get("$schema") != "https://openapi.vercel.sh/vercel.json":
@@ -488,7 +488,11 @@ def validate_vercel_git_deployment_policy() -> None:
         fail("Git deployment policy must keep main and normal PR previews and skip only wip/scratch")
     if config.get("github", {}).get("autoJobCancelation") is not True:
         fail("Vercel superseded branch builds must be cancelable")
-    if "ignoreCommand" in config or "builds" in config or "routes" in config:
+    if config.get("ignoreCommand") != "node scripts/vercel-ignore-build.mjs":
+        fail("vercel.json must lock the production-only Ignored Build Step")
+    if not (ROOT / "scripts/vercel-ignore-build.mjs").is_file():
+        fail("scripts/vercel-ignore-build.mjs must exist")
+    if "builds" in config or "routes" in config:
         fail("Do not add unrelated Vercel build/runtime overrides to the lightweight deployment policy")
 
 
