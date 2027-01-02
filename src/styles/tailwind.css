@@ -4,9 +4,45 @@
 @source "../layouts";
 @source "../components";
 @source "../pages";
+/* Keep the core SPEC LAB utilities available to later page migrations even
+   before every route consumes them in markup. */
+@source inline("bg-canvas bg-surface bg-well bg-hover bg-ink bg-signal bg-signal-soft bg-action text-ink text-ink-secondary text-ink-muted text-signal border-rule border-rule-strong border-ink border-signal font-sans font-mono rounded-xs rounded-sm rounded-md bg-verdict-go bg-verdict-go-bg border-verdict-go-border text-verdict-go bg-verdict-warn bg-verdict-warn-bg border-verdict-warn-border text-verdict-warn bg-verdict-stop bg-verdict-stop-bg border-verdict-stop-border text-verdict-stop");
 @theme inline {
   --spacing-ui-inset: var(--space-5);
   --spacing-ui-control: var(--space-control-block);
+
+  /* SPEC LAB colours → assets/site.css tokens (light/dark switch stays in site.css) */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-well: var(--well);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-action: var(--action);
+  --color-verdict-go: var(--verdict-go);
+  --color-verdict-go-bg: var(--verdict-go-bg);
+  --color-verdict-go-border: var(--verdict-go-border);
+  --color-verdict-warn: var(--verdict-warn);
+  --color-verdict-warn-bg: var(--verdict-warn-bg);
+  --color-verdict-warn-border: var(--verdict-warn-border);
+  --color-verdict-stop: var(--verdict-stop);
+  --color-verdict-stop-bg: var(--verdict-stop-bg);
+  --color-verdict-stop-border: var(--verdict-stop-border);
+
+  /* Typography maps to the single owner in assets/site.css */
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
 }
-.site-skip:focus{background:#fff;color:#174080;border:2px solid currentColor;border-radius:.5rem;box-shadow:0 2px 12px #0003}
-@media(prefers-color-scheme:dark){.site-skip:focus{background:#17171a;color:#a8cbff}}
+.site-skip:focus{background:var(--surface);color:var(--ink);border:2px solid var(--signal);border-radius:var(--radius-sm);box-shadow:0 2px 12px rgba(0,0,0,.18)}
+
+/* Radius utilities reference the assets/site.css tokens directly instead of
+   re-declaring a conflicting --radius-* @theme key (which would emit a
+   self-referential :root variable in the Tailwind theme layer). */
+@utility rounded-xs { border-radius: var(--radius-xs); }
+@utility rounded-sm { border-radius: var(--radius-sm); }
+@utility rounded-md { border-radius: var(--radius-md); }

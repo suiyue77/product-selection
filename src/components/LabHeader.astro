@@ -1,0 +1,44 @@
+---
+interface NavItem {
+  href: string;
+  label: string;
+  code: string;
+}
+interface Props {
+  currentPath: string;
+  navItems?: NavItem[];
+}
+const {
+  currentPath,
+  navItems = [
+    { href: '/fleece/', label: '抓绒衣', code: '01' },
+    { href: '/osprey/', label: 'Osprey', code: '02' },
+    { href: '/watch/', label: 'Watch', code: '03' },
+    { href: '/iphone/', label: 'iPhone', code: '04' },
+    { href: '/mac/', label: 'Mac', code: '05' },
+  ],
+} = Astro.props;
+const normalize = (path: string) => (path.endsWith('/') ? path : path + '/');
+const isActive = (href: string) => {
+  const target = normalize(href);
+  if (currentPath === target || currentPath === target.slice(0, -1)) return true;
+  return currentPath !== '/' && currentPath.startsWith(target);
+};
+---
+<header class="lab-header">
+  <div class="lab-header-inner">
+    <a class="lab-brand" href="/" aria-current={currentPath === '/' ? 'page' : undefined}>
+      <span class="lab-mark" aria-hidden="true"></span>
+      <span class="lab-brand-name">PRODUCT SELECTION</span>
+      <span class="lab-badge">SPEC LAB</span>
+    </a>
+    <nav class="lab-nav no-scrollbar" aria-label="Primary categories">
+      {navItems.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+          <span class="lab-nav-code">{item.code}</span>
+          <span>{item.label}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

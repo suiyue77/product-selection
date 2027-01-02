@@ -1,0 +1,26 @@
+---
+interface Crumb {
+  href?: string;
+  label: string;
+}
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <nav aria-label="Breadcrumb">
+    <ol class="lab-breadcrumb">
+      {items.map((item, i) => {
+        const current = i === items.length - 1;
+        return (
+          <li>
+            {item.href && !current
+              ? <a href={item.href}>{item.label}</a>
+              : <span aria-current={current ? 'page' : undefined}>{item.label}</span>}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+)}

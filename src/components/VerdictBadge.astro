@@ -1,0 +1,11 @@
+---
+interface Props {
+  level: 'go' | 'warn' | 'stop' | 'neutral';
+  label: string;
+}
+const { level, label } = Astro.props;
+---
+<span class:list={['verdict-badge', `verdict-${level}`]} data-level={level}>
+  <span class="verdict-dot" aria-hidden="true"></span>
+  <span class="verdict-label">{label}</span>
+</span>

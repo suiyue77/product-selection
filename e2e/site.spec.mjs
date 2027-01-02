@@ -164,7 +164,7 @@ test('Hong Kong purchase-first defaults, filters, URL and disclosures',async({pa
 test('fleece comparison: use selection and exact variants', async({page},info)=>{
   await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
   await page.goto('/');
-  await page.locator('a[href="/fleece/"]').click();
+  await page.locator('main a[href="/fleece/"]').click();
   await expect(page.locator('[data-result="daily"]')).toBeVisible();
   await expect(page.locator('[data-result="daily"]')).toContainText('Better Sweater');
   await expect(page.locator('#sojourn-bone')).toContainText('香港官网：售罄');

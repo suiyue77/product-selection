@@ -1,6 +1,10 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import MainContent from "../../components/MainContent.astro";
+import LabHeader from "../../components/LabHeader.astro";
+import LabFooter from "../../components/LabFooter.astro";
+import LabBreadcrumb from "../../components/LabBreadcrumb.astro";
+import VerdictBadge from "../../components/VerdictBadge.astro";
 import data from "../../data/fleece-comparison.json";
 import FleeceQuality from "../../components/FleeceQuality.astro";
 const {target,patagonia,checkedAt}=data;
@@ -22,28 +26,35 @@ const dateText=formatDate(checkedAt);
 <meta name="description" content="比较 Sojourn 拉绒针织夹克和 Patagonia 男士全拉链抓绒系列，香港价格、颜色与 L 码购买快照。">
 <link rel="stylesheet" href="/assets/fleece.css">
 </Fragment>
+<div class="lab-shell">
+<LabHeader currentPath={Astro.url.pathname} />
 <MainContent>
-<nav class="top"><a href="/">← 选购商品</a><a href="/fleece/hong-kong/">香港 lululemon 门店地图 →</a></nav>
-<section class="hero"><p class="eyebrow">男款 · 全拉链 · 香港选购</p><h1>选哪一件抓绒衣？</h1><p>先确定是日常通勤、徒步排汗，还是冷风外穿。抓绒不是越厚越好；更贵也不一定更适合。</p></section>
+<div class="page-top">
+<LabBreadcrumb items={[{href:"/",label:"INDEX"},{label:"01 FLEECE"}]} />
+<nav class="page-links" aria-label="页面导航"><a href="/">← 选购商品</a><a href="/fleece/hong-kong/">香港 lululemon 门店地图 →</a></nav>
+</div>
+<section class="hero"><p class="eyebrow">男款 · 全拉链 · 香港选购</p><h1>选哪一件抓绒衣？</h1><p class="hero-meta">快照 <time datetime={checkedAt}>{dateText}</time> · 目标款复核 <time datetime={market.checkedAt}>{formatDate(market.checkedAt)}</time>（{market.timeZone}）</p><p>先确定是日常通勤、徒步排汗，还是冷风外穿。抓绒不是越厚越好；更贵也不一定更适合。</p>
+<div class="tldr" role="note" aria-label="结论速览"><span class="tldr-kicker">TL;DR</span><VerdictBadge level="warn" label="Sojourn 骨白 L：香港官网售罄" /><VerdictBadge level="go" label="中国大陆有目标色入口" /><VerdictBadge level="neutral" label="Patagonia 六款香港 L 码网店可购" /></div>
+</section>
 <section class="panel" id="choose">
 <h2>按用途选</h2>
 <p class="muted">默认按日常通勤和浅色偏好推荐，可切换用途。以下是结构与用途判断，并非同条件实验排名。</p>
-<div class="choice-row" role="group" aria-label="主要用途">{choices.map((c,i)=><button class="choice" type="button" data-use={c.key} aria-pressed={i===0?"true":"false"}>{c.label}</button>)}</div>
-<div class="choice-result" aria-live="polite">{choices.map((c,i)=><div data-result={c.key} hidden={i!==0}><strong>{c.title}</strong><p>{c.detail}</p></div>)}</div>
+<div class="choice-row" role="group" aria-label="主要用途">{choices.map((c,i)=><button class="choice instrument-tab" type="button" data-use={c.key} aria-pressed={i===0?"true":"false"}>{c.label}</button>)}</div>
+<div class="choice-result lab-note" aria-live="polite">{choices.map((c,i)=><div data-result={c.key} hidden={i!==0}><strong>{c.title}</strong><p>{c.detail}</p></div>)}</div>
 <div class="actions"><a class="primary" href="/fleece/hong-kong/">查全港 13 家 lululemon 门店</a><a href="#models">比较具体款式 ↓</a><a href="#quality">查看材料与标准证据 ↓</a></div>
 </section>
 <section class="panel" id="sojourn-bone">
 <p class="eyebrow">目标商品 · <time datetime={market.checkedAt}>{formatDate(market.checkedAt)}</time>（{market.timeZone}）官网核查</p><h2>Sojourn 拉绒内里针织夹克</h2>
 <div class="product-head"><div><p><strong>{target.color} · 男款 {target.size} 码</strong></p><p class="caption">款号 {target.style} · 香港页编号 {target.hkId}；不是普通 Warpstreme 薄款。</p><p class="price">香港价格待确认</p><p class="status" data-status="out">香港官网：售罄；实体门店库存未确认。</p></div><a href={target.cnUrl}><img class="product-photo" src={target.image} alt="Sojourn 同款灰色版型参考图" width="112" height="112" loading="lazy" referrerpolicy="no-referrer"/></a></div>
-<p class="caption">{target.imageNote}</p><p>{target.feature}</p><p>{target.tradeoff}</p><h3>四地购买线索 · Bone 骨白 / L</h3>
+<p class="caption">{target.imageNote}</p><p class="lab-prose">{target.feature}</p><p class="lab-prose">{target.tradeoff}</p><h3>四地购买线索 · Bone 骨白 / L</h3>
 <p><strong>先查中国大陆：</strong>目前唯一查到目标骨白配色的官方购买入口；尚未证实 L 码可下单。</p>
-<div class="matrix" role="region" aria-label="Sojourn 各地目标款购买线索" tabindex="0"><table><thead><tr><th scope="col">地区</th><th scope="col">目标款状态与参考价</th><th scope="col">官方依据</th></tr></thead><tbody>
+<div class="spec-table-wrap" role="region" aria-label="Sojourn 各地目标款购买线索" tabindex="0"><table class="spec-table spec-table--wide"><thead><tr><th scope="col">地区</th><th scope="col">目标款状态与参考价</th><th scope="col">官方依据</th></tr></thead><tbody>
 <tr><th scope="row">中国大陆</th><td>参考价 ¥{target.mainlandPriceCny.toLocaleString("en-US")}。{market.mainlandFinding}</td><td><a href={target.cnUrl}>骨白抓绒商品页</a></td></tr>
 <tr><th scope="row">香港</th><td>{market.hkFinding} {market.hkWarpstreme.finding} 普通版 HKD {market.hkWarpstreme.priceHkd.toLocaleString("en-US")}。</td><td><a href={target.url}>抓绒版</a> · <a href={market.hkWarpstreme.url}>普通版</a></td></tr>
 <tr><th scope="row">美国</th><td>{market.us.finding} 黑色 USD {market.us.priceUsd}（原 USD {market.us.regularPriceUsd}）。</td><td><a href={market.us.url}>黑色商品页</a> · <a href={market.us.listingUrl}>官方抓绒目录</a></td></tr>
 <tr><th scope="row">日本</th><td>{market.jp.finding} 普通版 ¥{market.jp.regularVersionPriceJpy.toLocaleString("en-US")} JPY。</td><td><a href={market.jp.url}>普通版官方目录</a></td></tr>
 </tbody></table></div>
-<p class="caption">以上为日期快照，非实时库存。仅款号、颜色及尺码全部一致才是目标商品；不同币种、普通版和其他配色不作为同款比价。实体库存、试穿、跨区尺码表及成交价格均待确认。</p>
+<p class="caption lab-note">以上为日期快照，非实时库存。仅款号、颜色及尺码全部一致才是目标商品；不同币种、普通版和其他配色不作为同款比价。实体库存、试穿、跨区尺码表及成交价格均待确认。</p>
 <details class="quality-details"><summary>历史黑五与门店库存核验依据（{formatDate(target.purchaseEvidence.checkedAt)}）</summary><p>{target.purchaseEvidence.markdownFinding} <a href={target.purchaseEvidence.markdownUrl}>官方 Sojourn 减价筛选</a></p><p>{target.purchaseEvidence.storeFinding} <a href={target.url}>官网商品页</a></p><p>{target.purchaseEvidence.returnsFinding} <a href={target.purchaseEvidence.returnsUrl}>官方退换货规则</a></p></details>
 <div class="actions"><a href={target.url}>香港官网</a><a href={target.cnUrl}>大陆 Bone 款式</a><a href="https://www.lululemon.com.hk/en-hk/content/contact-us/contact-us.html">香港官方客服</a></div>
 </section>
@@ -52,12 +63,14 @@ const dateText=formatDate(checkedAt);
 <p class="eyebrow">{p.use}</p><div class="product-head"><div><h3>{p.name}</h3><p class="caption">{p.style} · {p.color} / {p.size} · {fit[p.fit]}</p><p class="price">HK${p.hkPrice.toLocaleString("en-US")}</p><p class="status" data-status={p.stock}>{p.stock==="in"?"网店 L 码可购":"该配色 L 码不可购"}</p></div><a href={p.url}><img class="product-photo" src={p.image} alt={p.name+" "+p.color+" 官方商品图"} width="112" height="112" loading="lazy" referrerpolicy="no-referrer"/></a></div>
 <p>{p.feature}</p><p class="muted">{p.tradeoff}</p><div class="actions"><a href={p.url}>香港官网商品页 ↗</a></div></article>)}</div></section>
 <section><h2>放在一起比较</h2><p>所有主候选均为男士无帽全拉链夹克。版型、防风和排汗是不同维度；面料克重与成衣保暖不能直接等同。</p>
-<div class="matrix" role="region" aria-label="抓绒款式对比表" tabindex="0"><table><thead><tr><th scope="col">款式</th><th scope="col">更适合</th><th scope="col">版型</th><th scope="col">香港标价</th><th scope="col">L 码 / 配色</th></tr></thead><tbody><tr><th scope="row">Sojourn</th><td>{target.use}</td><td>{fit[target.fit]}</td><td>未知</td><td>Bone · 网店售罄，门店待查</td></tr>{patagonia.map(p=><tr><th scope="row"><a href={"#"+p.id}>{p.name}</a></th><td>{p.use}</td><td>{fit[p.fit]}</td><td>HK${p.hkPrice.toLocaleString("en-US")}</td><td>{p.color} · {p.stock==="in"?"可购":"不可购"}</td></tr>)}</tbody></table></div>
+<div class="spec-table-wrap" role="region" aria-label="抓绒款式对比表" tabindex="0"><table class="spec-table spec-table--wide"><thead><tr><th scope="col">款式</th><th scope="col">更适合</th><th scope="col">版型</th><th scope="col" data-num>香港标价</th><th scope="col">L 码 / 配色</th></tr></thead><tbody><tr><th scope="row">Sojourn</th><td>{target.use}</td><td>{fit[target.fit]}</td><td data-num>未知</td><td>Bone · 网店售罄，门店待查</td></tr>{patagonia.map(p=><tr><th scope="row"><a href={"#"+p.id}>{p.name}</a></th><td>{p.use}</td><td>{fit[p.fit]}</td><td data-num>HK${p.hkPrice.toLocaleString("en-US")}</td><td>{p.color} · {p.stock==="in"?"可购":"不可购"}</td></tr>)}</tbody></table></div>
 </section>
 <FleeceQuality />
-<section class="panel"><h2>实际怎么买</h2><p>{data.sizeNote}</p><p>日常款先试 Sojourn 骨白 L 和 Better Sweater Stonewash L；如果希望浅色且更运动，再试 R1 Air Pelican L。检查胸围、袖长、抬臂和叠穿空间。Outlet 或减价商品先确认退换货。两品牌在又一城、新城市广场、K11 MUSEA 和太古城中心均有门店，可安排同一商场试穿；Patagonia 门店仍需单独确认目标款库存。</p><p class="caption">不把美国价格、大陆人民币价或其它颜色折扣当成香港同款现价。具体黑五活动仍需问商家。</p><div class="actions"><a href="/fleece/hong-kong/">lululemon 门店地图</a><a href="https://www.patagonia.com.hk/collections/mens-fleece-jackets">Patagonia 香港抓绒全系列</a><a href="https://www.patagonia.com.hk/pages/find-a-store">Patagonia 官网门店查询</a></div></section>
-<section><h2>数据来源与边界</h2><p class="muted">商品详情来自各品牌官方产品页，Patagonia 变体状态来自对应商品公开 JSON。产品图为品牌官方图片链接，未将图像拷贝入仓库。尺码、优惠与库存下单前刷新；没有进行实物试穿或统一保暖实验。</p><details><summary>Patagonia 变体原始来源</summary><ul>{patagonia.map(p=><li><a href={p.variantSource}>{p.name} · {p.color} / L</a></li>)}</ul></details></section>
+<section class="panel"><h2>实际怎么买</h2><p class="lab-prose">{data.sizeNote}</p><p class="lab-prose">日常款先试 Sojourn 骨白 L 和 Better Sweater Stonewash L；如果希望浅色且更运动，再试 R1 Air Pelican L。检查胸围、袖长、抬臂和叠穿空间。Outlet 或减价商品先确认退换货。两品牌在又一城、新城市广场、K11 MUSEA 和太古城中心均有门店，可安排同一商场试穿；Patagonia 门店仍需单独确认目标款库存。</p><p class="caption">不把美国价格、大陆人民币价或其它颜色折扣当成香港同款现价。具体黑五活动仍需问商家。</p><div class="actions"><a href="/fleece/hong-kong/">lululemon 门店地图</a><a href="https://www.patagonia.com.hk/collections/mens-fleece-jackets">Patagonia 香港抓绒全系列</a><a href="https://www.patagonia.com.hk/pages/find-a-store">Patagonia 官网门店查询</a></div></section>
+<section><h2>数据来源与边界</h2><p class="muted lab-prose">商品详情来自各品牌官方产品页，Patagonia 变体状态来自对应商品公开 JSON。产品图为品牌官方图片链接，未将图像拷贝入仓库。尺码、优惠与库存下单前刷新；没有进行实物试穿或统一保暖实验。</p><details class="quality-details"><summary>Patagonia 变体原始来源</summary><ul>{patagonia.map(p=><li><a href={p.variantSource}>{p.name} · {p.color} / L</a></li>)}</ul></details></section>
 </MainContent>
+<LabFooter />
+</div>
 <script is:inline>
 document.querySelectorAll('[data-use]').forEach(button=>button.addEventListener('click',()=>{
   document.querySelectorAll('[data-use]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));

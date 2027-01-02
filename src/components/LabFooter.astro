@@ -1,0 +1,23 @@
+---
+interface Props {
+  note?: string;
+}
+const {
+  note = 'SPEC LAB · 选购商品评测档案。价格、库存、汇率与条款以当前官方来源为准。',
+} = Astro.props;
+---
+<footer class="lab-footer">
+  <div class="lab-footer-inner">
+    <div class="lab-footer-brand">
+      <p class="lab-footer-title">SPEC LAB · PRODUCT SELECTION</p>
+      <p class="lab-footer-note">{note}</p>
+    </div>
+    <nav aria-label="公开入口">
+      <ul class="lab-footer-links">
+        <li><a href="/agent/">给 Agent 读</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/agent/site.json">site.json</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
