@@ -7,6 +7,8 @@ This repository is intentionally small. This file is navigation-only and does no
 | Task | Read / verify |
 |---|---|
 | Overall site scope | `README.md` |
+| Product selection skill (full SOP, anonymized profile, case index) | [`SKILL.md`](../../SKILL.md) — full repository skill; distinct from the generated site reader contract `agent/SKILL.md` |
+| Desensitized selection and decision case library | [case index](../cases/README.md): [Case 01](../cases/pet-enzymatic-odor-remover.md), [Case 02](../cases/winter-court-sports-layering-decathlon.md), [Case 03](../cases/local-service-membership-decision-model.md) |
 | Homepage/navigation | `src/pages/index.astro` |
 | Apple Watch comparison | `src/pages/watch/index.astro` |
 | Osprey backpack use-case chooser | `src/pages/osprey/index.astro` |
