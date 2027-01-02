@@ -28,9 +28,8 @@
       "collects": 1130,
       "comments": 855,
       "shares": 151,
-      "top_level_comments": 223,
-      "replies_collected": 594,
-      "useful_threads": 207
+      "top_level_threads": 223,
+      "selection_threads_kept": 209
     },
     "images": [
       {
@@ -79,9 +78,8 @@
       "collects": 24,
       "comments": 35,
       "shares": 0,
-      "top_level_comments": 10,
-      "replies_collected": 25,
-      "useful_threads": 7
+      "top_level_threads": 10,
+      "selection_threads_kept": 6
     },
     "images": [
       {
@@ -190,9 +188,8 @@
       "collects": 0,
       "comments": 0,
       "shares": 0,
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "useful_threads": 0
+      "top_level_threads": 0,
+      "selection_threads_kept": 0
     },
     "images": [
       {
@@ -241,9 +238,8 @@
       "collects": 9,
       "comments": 14,
       "shares": 0,
-      "top_level_comments": 5,
-      "replies_collected": 9,
-      "useful_threads": 4
+      "top_level_threads": 5,
+      "selection_threads_kept": 4
     },
     "images": [
       {
@@ -291,9 +287,8 @@
       "collects": 21,
       "comments": 14,
       "shares": 1,
-      "top_level_comments": 6,
-      "replies_collected": 8,
-      "useful_threads": 4
+      "top_level_threads": 6,
+      "selection_threads_kept": 4
     },
     "images": [
       {
@@ -342,9 +337,8 @@
       "collects": 11,
       "comments": 43,
       "shares": 1,
-      "top_level_comments": 10,
-      "replies_collected": 33,
-      "useful_threads": 10
+      "top_level_threads": 10,
+      "selection_threads_kept": 6
     },
     "images": [
       {
@@ -403,9 +397,8 @@
       "collects": 26,
       "comments": 54,
       "shares": 7,
-      "top_level_comments": 20,
-      "replies_collected": 34,
-      "useful_threads": 18
+      "top_level_threads": 20,
+      "selection_threads_kept": 10
     },
     "images": [
       {
@@ -458,9 +451,8 @@
       "collects": 21,
       "comments": 21,
       "shares": 1,
-      "top_level_comments": 9,
-      "replies_collected": 12,
-      "useful_threads": 6
+      "top_level_threads": 9,
+      "selection_threads_kept": 6
     },
     "images": [
       {
@@ -509,9 +501,8 @@
       "collects": 326,
       "comments": 199,
       "shares": 29,
-      "top_level_comments": 85,
-      "replies_collected": 114,
-      "useful_threads": 30
+      "top_level_threads": 85,
+      "selection_threads_kept": 35
     },
     "images": [
       {
@@ -570,9 +561,8 @@
       "collects": 7,
       "comments": 44,
       "shares": 1,
-      "top_level_comments": 20,
-      "replies_collected": 24,
-      "useful_threads": 14
+      "top_level_threads": 20,
+      "selection_threads_kept": 8
     },
     "images": [
       {
@@ -616,9 +606,8 @@
       "collects": 21,
       "comments": 17,
       "shares": 1,
-      "top_level_comments": 5,
-      "replies_collected": 12,
-      "useful_threads": 3
+      "top_level_threads": 5,
+      "selection_threads_kept": 4
     },
     "images": [
       {
@@ -668,9 +657,8 @@
       "collects": 15,
       "comments": 13,
       "shares": 3,
-      "top_level_comments": 6,
-      "replies_collected": 7,
-      "useful_threads": 5
+      "top_level_threads": 6,
+      "selection_threads_kept": 3
     },
     "images": [
       {
@@ -734,9 +722,8 @@
       "collects": 17,
       "comments": 23,
       "shares": 1,
-      "top_level_comments": 5,
-      "replies_collected": 18,
-      "useful_threads": 5
+      "top_level_threads": 5,
+      "selection_threads_kept": 4
     },
     "images": [
       {
@@ -781,9 +768,8 @@
       "collects": 28,
       "comments": 34,
       "shares": 1,
-      "top_level_comments": 11,
-      "replies_collected": 23,
-      "useful_threads": 10
+      "top_level_threads": 11,
+      "selection_threads_kept": 9
     },
     "images": [
       {
@@ -832,9 +818,8 @@
       "collects": 22,
       "comments": 30,
       "shares": 1,
-      "top_level_comments": 13,
-      "replies_collected": 17,
-      "useful_threads": 10
+      "top_level_threads": 13,
+      "selection_threads_kept": 10
     },
     "images": [
       {
@@ -880,9 +865,8 @@
       "collects": 70,
       "comments": 57,
       "shares": 11,
-      "top_level_comments": 19,
-      "replies_collected": 38,
-      "useful_threads": 18
+      "top_level_threads": 19,
+      "selection_threads_kept": 11
     },
     "images": [
       {
@@ -926,9 +910,8 @@
       "collects": 73,
       "comments": 522,
       "shares": 6,
-      "top_level_comments": 425,
-      "replies_collected": 88,
-      "useful_threads": 56
+      "top_level_threads": 425,
+      "selection_threads_kept": 104
     },
     "images": [
       {
@@ -988,9 +971,8 @@
       "collects": 1194,
       "comments": 170,
       "shares": 120,
-      "top_level_comments": 51,
-      "replies_collected": 115,
-      "useful_threads": 39
+      "top_level_threads": 51,
+      "selection_threads_kept": 38
     },
     "images": [
       {
@@ -1049,9 +1031,8 @@
       "collects": 3,
       "comments": 19,
       "shares": 1,
-      "top_level_comments": 6,
-      "replies_collected": 13,
-      "useful_threads": 5
+      "top_level_threads": 6,
+      "selection_threads_kept": 5
     },
     "images": [
       {
@@ -1111,9 +1092,8 @@
       "collects": 300,
       "comments": 112,
       "shares": 51,
-      "top_level_comments": 37,
-      "replies_collected": 75,
-      "useful_threads": 31
+      "top_level_threads": 37,
+      "selection_threads_kept": 26
     },
     "images": [
       {
@@ -1167,9 +1147,8 @@
       "collects": 1409,
       "comments": 197,
       "shares": 256,
-      "top_level_comments": 68,
-      "replies_collected": 126,
-      "useful_threads": 56
+      "top_level_threads": 68,
+      "selection_threads_kept": 51
     },
     "images": [
       {
@@ -1222,9 +1201,8 @@
       "collects": 353,
       "comments": 112,
       "shares": 35,
-      "top_level_comments": 30,
-      "replies_collected": 82,
-      "useful_threads": 23
+      "top_level_threads": 30,
+      "selection_threads_kept": 19
     },
     "images": [
       {
@@ -1278,9 +1256,8 @@
       "collects": 147,
       "comments": 50,
       "shares": 21,
-      "top_level_comments": 19,
-      "replies_collected": 31,
-      "useful_threads": 16
+      "top_level_threads": 19,
+      "selection_threads_kept": 14
     },
     "images": [
       {
@@ -1334,9 +1311,8 @@
       "collects": 3,
       "comments": 28,
       "shares": 0,
-      "top_level_comments": 8,
-      "replies_collected": 20,
-      "useful_threads": 8
+      "top_level_threads": 8,
+      "selection_threads_kept": 6
     },
     "images": [
       {
@@ -1385,9 +1361,8 @@
       "collects": 343,
       "comments": 118,
       "shares": 29,
-      "top_level_comments": 35,
-      "replies_collected": 83,
-      "useful_threads": 31
+      "top_level_threads": 35,
+      "selection_threads_kept": 32
     },
     "images": [
       {
@@ -1446,9 +1421,8 @@
       "collects": 490,
       "comments": 131,
       "shares": 56,
-      "top_level_comments": 34,
-      "replies_collected": 84,
-      "useful_threads": 29
+      "top_level_threads": 34,
+      "selection_threads_kept": 25
     },
     "images": [
       {
@@ -1502,9 +1476,8 @@
       "collects": 3,
       "comments": 5,
       "shares": 0,
-      "top_level_comments": 3,
-      "replies_collected": 2,
-      "useful_threads": 2
+      "top_level_threads": 3,
+      "selection_threads_kept": 0
     },
     "images": [
       {
@@ -1593,9 +1566,8 @@
       "collects": 1,
       "comments": 0,
       "shares": 0,
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "useful_threads": 0
+      "top_level_threads": 0,
+      "selection_threads_kept": 0
     },
     "images": [
       {
@@ -1658,9 +1630,8 @@
       "collects": 21,
       "comments": 7,
       "shares": 18,
-      "top_level_comments": 6,
-      "replies_collected": 1,
-      "useful_threads": 1
+      "top_level_threads": 6,
+      "selection_threads_kept": 0
     },
     "images": [
       {
@@ -1748,9 +1719,8 @@
       "collects": 12,
       "comments": 15,
       "shares": 4,
-      "top_level_comments": 7,
-      "replies_collected": 8,
-      "useful_threads": 6
+      "top_level_threads": 7,
+      "selection_threads_kept": 3
     },
     "images": [
       {
@@ -1808,9 +1778,8 @@
       "collects": 1,
       "comments": 0,
       "shares": 0,
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "useful_threads": 0
+      "top_level_threads": 0,
+      "selection_threads_kept": 0
     },
     "images": [
       {
@@ -1848,9 +1817,8 @@
       "collects": 33,
       "comments": 107,
       "shares": 7,
-      "top_level_comments": 46,
-      "replies_collected": 61,
-      "useful_threads": 25
+      "top_level_threads": 46,
+      "selection_threads_kept": 12
     },
     "images": [
       {
@@ -1892,9 +1860,8 @@
       "collects": 10,
       "comments": 9,
       "shares": 2,
-      "top_level_comments": 5,
-      "replies_collected": 4,
-      "useful_threads": 4
+      "top_level_threads": 5,
+      "selection_threads_kept": 1
     },
     "images": [
       {
@@ -2008,9 +1975,8 @@
       "collects": 22,
       "comments": 11,
       "shares": 4,
-      "top_level_comments": 5,
-      "replies_collected": 4,
-      "useful_threads": 4
+      "top_level_threads": 5,
+      "selection_threads_kept": 2
     },
     "images": [
       {
@@ -2078,9 +2044,8 @@
       "collects": 0,
       "comments": 2,
       "shares": 0,
-      "top_level_comments": 1,
-      "replies_collected": 1,
-      "useful_threads": 1
+      "top_level_threads": 1,
+      "selection_threads_kept": 1
     },
     "images": [
       {
@@ -2134,9 +2099,8 @@
       "collects": 5,
       "comments": 17,
       "shares": 2,
-      "top_level_comments": 7,
-      "replies_collected": 10,
-      "useful_threads": 5
+      "top_level_threads": 7,
+      "selection_threads_kept": 1
     },
     "images": [
       {
@@ -2185,9 +2149,8 @@
       "collects": 9,
       "comments": 0,
       "shares": 2,
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "useful_threads": 0
+      "top_level_threads": 0,
+      "selection_threads_kept": 0
     },
     "images": [
       {
@@ -2254,9 +2217,8 @@
       "collects": 250,
       "comments": 41,
       "shares": 16,
-      "top_level_comments": 12,
-      "replies_collected": 29,
-      "useful_threads": 10
+      "top_level_threads": 12,
+      "selection_threads_kept": 11
     },
     "images": [
       {
@@ -2345,9 +2307,8 @@
       "collects": 8,
       "comments": 6,
       "shares": 0,
-      "top_level_comments": 3,
-      "replies_collected": 3,
-      "useful_threads": 2
+      "top_level_threads": 3,
+      "selection_threads_kept": 2
     },
     "images": [
       {
@@ -2410,9 +2371,8 @@
       "collects": 10,
       "comments": 5,
       "shares": 0,
-      "top_level_comments": 3,
-      "replies_collected": 2,
-      "useful_threads": 1
+      "top_level_threads": 3,
+      "selection_threads_kept": 0
     },
     "images": [
       {
@@ -2462,9 +2422,8 @@
       "collects": 1,
       "comments": 0,
       "shares": 0,
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "useful_threads": 0
+      "top_level_threads": 0,
+      "selection_threads_kept": 0
     },
     "images": [
       {

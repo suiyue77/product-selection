@@ -1,5 +1,6 @@
 {
-  "generated_at": "2027-01-02T23:24:26+08:00",
+  "generated_at": "2027-01-03T01:20:56+08:00",
+  "collected_at": "2027-01-02T23:24:26+08:00",
   "source": {
     "platform": "xiaohongshu",
     "profile_url": "https://www.xiaohongshu.com/user/profile/5aa6008411be1029dfac72f0",
@@ -9,347 +10,329 @@
     "ip_location": "江苏",
     "bio": "吃饱、穿暖、喝好🍂\n纯主观的抛砖引玉型服装/美食/咖啡测评博主\n一个人会被困在信息茧房里，\n但是每个人给我一块碎片，\n可能就能拼凑出茧房外的世界🍻"
   },
+  "snapshot": {
+    "kind": "curated selection archive",
+    "note": "仓库只保留 41 篇笔记的正文/元数据与筛后的选品相关评论线程；全量评论（3068 条）不随仓库发布。"
+  },
   "totals": {
     "notes": 41,
-    "top_level_comments": 1258,
-    "replies": 1810,
-    "useful_threads": 706
+    "top_level_threads_total": 1258,
+    "selection_threads_kept": 682,
+    "comments_kept": 2238,
+    "selection_replies_kept": 1556,
+    "threads_dropped": 576
   },
-  "useful_criteria": [
-    "author: 博主本人发布或回复（show_tags 含 is_author 或用户 ID 与博主一致）",
-    "high_likes: 点赞数 ≥ 5",
-    "detailed: 去掉表情/标签后的正文 ≥ 30 字",
-    "has_image: 评论带图",
-    "author_reply: 顶层评论的回复中有博主回复"
-  ],
+  "selection_criteria": {
+    "decided_at": "2027-01-03T01:15:00+08:00",
+    "method": "逐条线程的 AI 语义判定（6 批并行分类，线程内任一评论有选品信息即整线程保留）",
+    "keep": [
+      "点名品牌/型号/单品并给出推荐、对比、替代/平替、优缺点、口碑、是否值得买",
+      "面料/材质/成分/克重/性能体验（保暖、透气、速干、防臭、起球、耐磨、缩水、洗护等）",
+      "尺码/版型/身高体重/适用场景的选购建议或咨询",
+      "价格/预算/性价比/购买渠道/折扣/链接线索",
+      "具体选购需求（带预算、用途、身体条件等），作为需求信号",
+      "博主或用户针对产品给出的具体回答/建议"
+    ],
+    "drop": [
+      "抽奖/许愿/中奖/恭喜/感谢/夸奖博主/支持/打卡/报到/求翻牌",
+      "纯表情/玩梗/寒暄/无信息短句",
+      "与商品选择无关的闲聊或广告",
+      "泛泛的内容请求且无具体产品或选购信息",
+      "刷屏或无意义重复"
+    ]
+  },
+  "field_notes": {
+    "notes.json": "41 篇笔记元数据；stats.top_level_threads 为全量顶层线程数，stats.selection_threads_kept 为筛后保留线程数",
+    "selection-comments.jsonl": "每行一条保留线程：thread_id、note_id、top（顶层评论）、replies（回复数组）",
+    "selection-comments.md": "同一份内容的可读版，按笔记分组"
+  },
   "per_note": [
     {
       "note_id": "6a27d40e000000001702f539",
       "title": "速干衣",
-      "top_level_comments": 223,
-      "replies_collected": 594,
-      "expected_replies": 594,
-      "useful_threads": 207
+      "threads_total": 223,
+      "threads_kept": 209,
+      "comments_kept": 788
     },
     {
       "note_id": "6a327e61000000001702805d",
       "title": "自留指南贴（纯主观分享+集思广益）",
-      "top_level_comments": 10,
-      "replies_collected": 25,
-      "expected_replies": 25,
-      "useful_threads": 7
+      "threads_total": 10,
+      "threads_kept": 6,
+      "comments_kept": 23
     },
     {
       "note_id": "6b38ff3f0000000004018c49",
       "title": "2026 Daniel的年度衣柜好物榜（上）",
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "expected_replies": 0,
-      "useful_threads": 0
+      "threads_total": 0,
+      "threads_kept": 0,
+      "comments_kept": 0
     },
     {
       "note_id": "6b34af21000000000401a4d1",
       "title": "冬季各品牌袜子大盘点🧦 （2）",
-      "top_level_comments": 5,
-      "replies_collected": 9,
-      "expected_replies": 9,
-      "useful_threads": 4
+      "threads_total": 5,
+      "threads_kept": 4,
+      "comments_kept": 13
     },
     {
       "note_id": "6b34ab59000000000c00d73a",
       "title": "冬季各品牌袜子大盘点🧦（1）",
-      "top_level_comments": 6,
-      "replies_collected": 8,
-      "expected_replies": 8,
-      "useful_threads": 4
+      "threads_total": 6,
+      "threads_kept": 4,
+      "comments_kept": 12
     },
     {
       "note_id": "6b322aea000000000e003d8c",
       "title": "🌍抓绒品牌测评（1.5）",
-      "top_level_comments": 10,
-      "replies_collected": 33,
-      "expected_replies": 33,
-      "useful_threads": 10
+      "threads_total": 10,
+      "threads_kept": 6,
+      "comments_kept": 33
     },
     {
       "note_id": "6b3219ce000000001b0298ec",
       "title": "🌍抓绒品牌测评（1）",
-      "top_level_comments": 20,
-      "replies_collected": 34,
-      "expected_replies": 34,
-      "useful_threads": 18
+      "threads_total": 20,
+      "threads_kept": 10,
+      "comments_kept": 33
     },
     {
       "note_id": "6b31295f000000000f0295ab",
       "title": "冬季袜子分享（0）",
-      "top_level_comments": 9,
-      "replies_collected": 12,
-      "expected_replies": 12,
-      "useful_threads": 6
+      "threads_total": 9,
+      "threads_kept": 6,
+      "comments_kept": 18
     },
     {
       "note_id": "6b3126ba000000000a03fd13",
       "title": "🌍抓绒品牌测评（0）",
-      "top_level_comments": 85,
-      "replies_collected": 114,
-      "expected_replies": 114,
-      "useful_threads": 30
+      "threads_total": 85,
+      "threads_kept": 35,
+      "comments_kept": 114
     },
     {
       "note_id": "6b2b97d5000000000f02b9d1",
       "title": "一些想说的话&后续创作计划🌊",
-      "top_level_comments": 20,
-      "replies_collected": 24,
-      "expected_replies": 24,
-      "useful_threads": 14
+      "threads_total": 20,
+      "threads_kept": 8,
+      "comments_kept": 24
     },
     {
       "note_id": "6b2b7b9d0000000004018f21",
       "title": "羊毛混纺保暖内衣🧶测评（2.5）附材质介绍",
-      "top_level_comments": 5,
-      "replies_collected": 12,
-      "expected_replies": 12,
-      "useful_threads": 3
+      "threads_total": 5,
+      "threads_kept": 4,
+      "comments_kept": 15
     },
     {
       "note_id": "6b2b7568000000000c00e9e4",
       "title": "羊毛混纺保暖内衣🧶测评（2）",
-      "top_level_comments": 6,
-      "replies_collected": 7,
-      "expected_replies": 7,
-      "useful_threads": 5
+      "threads_total": 6,
+      "threads_kept": 3,
+      "comments_kept": 7
     },
     {
       "note_id": "6b278d27000000000e002aaf",
       "title": "羊毛混纺保暖内衣🧶测评（1.5）",
-      "top_level_comments": 5,
-      "replies_collected": 18,
-      "expected_replies": 18,
-      "useful_threads": 5
+      "threads_total": 5,
+      "threads_kept": 4,
+      "comments_kept": 21
     },
     {
       "note_id": "6b27836600000000040197f4",
       "title": "羊毛混纺保暖内衣🧶测评（1）",
-      "top_level_comments": 11,
-      "replies_collected": 23,
-      "expected_replies": 23,
-      "useful_threads": 10
+      "threads_total": 11,
+      "threads_kept": 9,
+      "comments_kept": 30
     },
     {
       "note_id": "6b262729000000000e002733",
       "title": "国产轻户外品牌混纺贴身层测评（0）",
-      "top_level_comments": 13,
-      "replies_collected": 17,
-      "expected_replies": 17,
-      "useful_threads": 10
+      "threads_total": 13,
+      "threads_kept": 10,
+      "comments_kept": 23
     },
     {
       "note_id": "6b24a3cb000000001b02b357",
       "title": "美利奴羊毛品牌评测🦙（八）本期含宝宝美利奴",
-      "top_level_comments": 19,
-      "replies_collected": 38,
-      "expected_replies": 38,
-      "useful_threads": 18
+      "threads_total": 19,
+      "threads_kept": 11,
+      "comments_kept": 38
     },
     {
       "note_id": "6b210758000000000f029d73",
       "title": "宠粉福利随心送（一）",
-      "top_level_comments": 425,
-      "replies_collected": 88,
-      "expected_replies": 88,
-      "useful_threads": 56
+      "threads_total": 425,
+      "threads_kept": 104,
+      "comments_kept": 150
     },
     {
       "note_id": "6b1f8eca000000000e0038bf",
       "title": "国产美利奴羊毛品牌评测🦙（七）",
-      "top_level_comments": 51,
-      "replies_collected": 115,
-      "expected_replies": 115,
-      "useful_threads": 39
+      "threads_total": 51,
+      "threads_kept": 38,
+      "comments_kept": 140
     },
     {
       "note_id": "6b1cbdb500000000130047a5",
       "title": "奖励自己一个没有流量的OOTD&优衣库穿搭",
-      "top_level_comments": 6,
-      "replies_collected": 13,
-      "expected_replies": 13,
-      "useful_threads": 5
+      "threads_total": 6,
+      "threads_kept": 5,
+      "comments_kept": 18
     },
     {
       "note_id": "6b1c020b00000000040195b2",
       "title": "美利奴羊毛品牌推荐榜🦙（六）",
-      "top_level_comments": 37,
-      "replies_collected": 75,
-      "expected_replies": 75,
-      "useful_threads": 31
+      "threads_total": 37,
+      "threads_kept": 26,
+      "comments_kept": 89
     },
     {
       "note_id": "6b1bfaa5000000000401a811",
       "title": "美利奴羊毛品牌推荐榜🦙（五）",
-      "top_level_comments": 68,
-      "replies_collected": 126,
-      "expected_replies": 126,
-      "useful_threads": 56
+      "threads_total": 68,
+      "threads_kept": 51,
+      "comments_kept": 164
     },
     {
       "note_id": "6b1a4b00000000000a03cf9c",
       "title": "国产美利奴羊毛品牌评测🦙（四）",
-      "top_level_comments": 30,
-      "replies_collected": 82,
-      "expected_replies": 82,
-      "useful_threads": 23
+      "threads_total": 30,
+      "threads_kept": 19,
+      "comments_kept": 89
     },
     {
       "note_id": "6b1a44c70000000013005b7b",
       "title": "美利奴羊毛品牌评测🦙（三）",
-      "top_level_comments": 19,
-      "replies_collected": 31,
-      "expected_replies": 31,
-      "useful_threads": 16
+      "threads_total": 19,
+      "threads_kept": 14,
+      "comments_kept": 43
     },
     {
       "note_id": "6b198c42000000000f02ba17",
       "title": "这样的组合在南京 5°C 雨天场景下遭不住👀",
-      "top_level_comments": 8,
-      "replies_collected": 20,
-      "expected_replies": 20,
-      "useful_threads": 8
+      "threads_total": 8,
+      "threads_kept": 6,
+      "comments_kept": 21
     },
     {
       "note_id": "6b1630fc000000001b029c12",
       "title": "国产美利奴羊毛品牌评测🦙（二）",
-      "top_level_comments": 35,
-      "replies_collected": 83,
-      "expected_replies": 83,
-      "useful_threads": 31
+      "threads_total": 35,
+      "threads_kept": 32,
+      "comments_kept": 112
     },
     {
       "note_id": "6b162e26000000000e003cf1",
       "title": "国产美利奴羊毛品牌评测🦙（一）",
-      "top_level_comments": 34,
-      "replies_collected": 84,
-      "expected_replies": 84,
-      "useful_threads": 29
+      "threads_total": 34,
+      "threads_kept": 25,
+      "comments_kept": 103
     },
     {
       "note_id": "6b161160000000001203c20a",
       "title": "周一记得护眼👀",
-      "top_level_comments": 3,
-      "replies_collected": 2,
-      "expected_replies": 2,
-      "useful_threads": 2
+      "threads_total": 3,
+      "threads_kept": 0,
+      "comments_kept": 0
     },
     {
       "note_id": "6b150733000000001b02854b",
       "title": "冬季 南京 28°C OOTD",
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "expected_replies": 0,
-      "useful_threads": 0
+      "threads_total": 0,
+      "threads_kept": 0,
+      "comments_kept": 0
     },
     {
       "note_id": "6b0fb732000000002803d329",
       "title": "不用手机的自拍🤳",
-      "top_level_comments": 6,
-      "replies_collected": 1,
-      "expected_replies": 1,
-      "useful_threads": 1
+      "threads_total": 6,
+      "threads_kept": 0,
+      "comments_kept": 0
     },
     {
       "note_id": "6b0d29f9000000002b01a935",
       "title": "我理解的Urban Outdoor三层穿衣法",
-      "top_level_comments": 7,
-      "replies_collected": 8,
-      "expected_replies": 8,
-      "useful_threads": 6
+      "threads_total": 7,
+      "threads_kept": 3,
+      "comments_kept": 7
     },
     {
       "note_id": "6b07a35e000000002a028d46",
       "title": "Urban Outdoor 真的是伪命题吗？",
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "expected_replies": 0,
-      "useful_threads": 0
+      "threads_total": 0,
+      "threads_kept": 0,
+      "comments_kept": 0
     },
     {
       "note_id": "6b03c6ca000000002a00c072",
       "title": "国产轻户外品牌怎么才能跑出来",
-      "top_level_comments": 46,
-      "replies_collected": 61,
-      "expected_replies": 61,
-      "useful_threads": 25
+      "threads_total": 46,
+      "threads_kept": 12,
+      "comments_kept": 53
     },
     {
       "note_id": "6aee923600000000030169a6",
       "title": "南京爱西莊西装定制体验",
-      "top_level_comments": 5,
-      "replies_collected": 4,
-      "expected_replies": 4,
-      "useful_threads": 4
+      "threads_total": 5,
+      "threads_kept": 1,
+      "comments_kept": 2
     },
     {
       "note_id": "6addce91000000003101f69b",
       "title": "国产小众轻户外品牌体验（一）OG 原器",
-      "top_level_comments": 5,
-      "replies_collected": 4,
-      "expected_replies": 4,
-      "useful_threads": 4
+      "threads_total": 5,
+      "threads_kept": 2,
+      "comments_kept": 4
     },
     {
       "note_id": "6ad81e50000000002c012d5b",
       "title": "OOTD",
-      "top_level_comments": 1,
-      "replies_collected": 1,
-      "expected_replies": 1,
-      "useful_threads": 1
+      "threads_total": 1,
+      "threads_kept": 1,
+      "comments_kept": 2
     },
     {
       "note_id": "6ad6d841000000002701d183",
       "title": "可以当袜子推荐博主了",
-      "top_level_comments": 7,
-      "replies_collected": 10,
-      "expected_replies": 10,
-      "useful_threads": 5
+      "threads_total": 7,
+      "threads_kept": 1,
+      "comments_kept": 5
     },
     {
       "note_id": "6accc67b000000001303cb53",
       "title": "“速干衣”非专业测评（日常篇）",
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "expected_replies": 0,
-      "useful_threads": 0
+      "threads_total": 0,
+      "threads_kept": 0,
+      "comments_kept": 0
     },
     {
       "note_id": "6accbfa6000000001400124c",
       "title": "速干衣非专业测评（轻户外篇）",
-      "top_level_comments": 12,
-      "replies_collected": 29,
-      "expected_replies": 29,
-      "useful_threads": 10
+      "threads_total": 12,
+      "threads_kept": 11,
+      "comments_kept": 39
     },
     {
       "note_id": "6ac898490000000018012b88",
       "title": "速干衣非专业测评（运动篇）",
-      "top_level_comments": 3,
-      "replies_collected": 3,
-      "expected_replies": 3,
-      "useful_threads": 2
+      "threads_total": 3,
+      "threads_kept": 2,
+      "comments_kept": 5
     },
     {
       "note_id": "6ab5c7140000000014000932",
       "title": "🎑",
-      "top_level_comments": 3,
-      "replies_collected": 2,
-      "expected_replies": 2,
-      "useful_threads": 1
+      "threads_total": 3,
+      "threads_kept": 0,
+      "comments_kept": 0
     },
     {
       "note_id": "68ecba2300000000030102d6",
       "title": "说走就走的环球影城😌",
-      "top_level_comments": 0,
-      "replies_collected": 0,
-      "expected_replies": 0,
-      "useful_threads": 0
+      "threads_total": 0,
+      "threads_kept": 0,
+      "comments_kept": 0
     }
   ],
   "gaps": []
