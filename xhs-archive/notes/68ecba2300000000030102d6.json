@@ -1,0 +1,52 @@
+{
+  "note": {
+    "note_id": "68ecba2300000000030102d6",
+    "title": "说走就走的环球影城😌",
+    "type": "video",
+    "desc": "#剪映[话题]#",
+    "tags": [
+      "剪映"
+    ],
+    "published_at": "2025-10-13T16:36:51+08:00",
+    "published_at_ms": 1760344611000,
+    "last_updated_at": "2025-10-13T16:36:52+08:00",
+    "ip_location": null,
+    "author": {
+      "user_id": "5aa6008411be1029dfac72f0",
+      "nickname": "Daniel.niel."
+    },
+    "stats": {
+      "likes": 3,
+      "collects": 1,
+      "comments": 0,
+      "shares": 0,
+      "top_level_comments": 0,
+      "replies_collected": 0,
+      "useful_threads": 0
+    },
+    "images": [
+      {
+        "url": "http://sns-webpic-qc.xhscdn.com/202701022303/fbdd093406750a8d27020ff76ce33d80/1040g2sg31niruqfe6ge04a39hr088sngkpdgglg!nd_dft_wlteh_webp_3",
+        "width": 1080,
+        "height": 1920
+      }
+    ],
+    "video": {
+      "duration_seconds": 12,
+      "cover": "http://sns-webpic-qc.xhscdn.com/202701022303/fbdd093406750a8d27020ff76ce33d80/1040g2sg31niruqfe6ge04a39hr088sngkpdgglg!nd_dft_wlteh_webp_3",
+      "streams": {
+        "EF4": [
+          "http://sns-video-v2.xhscdn.com/stream/1/110/259/01e8ecba1ae7cc620103700399dcb73eba_259.mp4?b=c5a3b2806479870f02&csig=7IDiRyIyoR1_wt6o&oi=4340156744185894542905&ou=5LFdcoQU9ehhhx3voh1dMqh08-0&sign=68bed82b58db5846e5e147a474dab545&t=6b3daee6&trid=8dcd9a29aa2fe493ba710ecc8cf9d594"
+        ],
+        "EF5": [
+          "http://sns-video-v2.xhscdn.com/stream/1/110/114/01e8ecba1ae7cc620103700199dcb784ad_114.mp4?b=c5a3b280c273899f02&csig=0ed_0e69GVNOJD3M&oi=3718112262587858643967&ou=1zt1do8g59vD3I4M0GujDm_vWL8&sign=6f95014a9edfca81efb1e82f357a74e9&t=6b3daee6&trid=e3d3f462b2d7d3b0c94848e4d63ff119",
+          "http://sns-video-v2.xhscdn.com/stream/1/110/115/01e8ecba1ae7cc620103700199dcb80891_115.mp4?b=c5a3b2805ba0060a02&csig=mZyntM096lwgCfvx&oi=3454450373744547207315&ou=O_NHdi6Dg9eri1fqhM4kAlbZ67A&sign=076bbafa15baad758087b5b6fd0865df&t=6b3daee6&trid=f4c996422a637873e0f407b92bf6e4e6"
+        ]
+      }
+    },
+    "source_url": "https://www.xiaohongshu.com/explore/68ecba2300000000030102d6",
+    "profile_order": 40,
+    "is_pinned": false
+  },
+  "threads": []
+}
