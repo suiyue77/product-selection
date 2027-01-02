@@ -60,7 +60,7 @@ a.card[href] .go, a.route[href] .go {
   place-items:center;
   border-radius:999px;
   border:1px solid var(--rule);
-  color:var(--craft-accent);
+  color:var(--signal-text);
   font-size:var(--text-body);
   line-height:var(--leading-tight);
   flex:0 0 auto;

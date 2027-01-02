@@ -26,7 +26,7 @@
   font-weight: var(--weight-medium);
   text-decoration: none;
 }
-.page-links a:hover { color: var(--signal); }
+.page-links a:hover { color: var(--signal-text); }
 
 .hero h1 {
   margin-bottom: var(--space-5);
@@ -199,7 +199,7 @@
   font-weight: var(--weight-heading);
   line-height: var(--leading-control);
 }
-.quality-details summary:hover { color: var(--signal); }
+.quality-details summary:hover { color: var(--signal-text); }
 .quality-details[open] summary { margin-bottom: var(--space-4); }
 .quality-checks {
   display: grid;

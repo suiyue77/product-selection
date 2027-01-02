@@ -14,7 +14,7 @@ import VerdictBadge from "../../../components/VerdictBadge.astro";
 .meta-label{color:var(--ink);font-weight:var(--weight-strong)}
 .meta-nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)}
 .meta-nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--ink-secondary);font-family:var(--font-code);font-size:var(--text-caption);font-weight:var(--weight-medium);line-height:var(--leading-control);letter-spacing:var(--tracking-label);text-transform:uppercase;text-decoration:none}
-.meta-nav a:hover{color:var(--signal);text-decoration:underline}
+.meta-nav a:hover{color:var(--signal-text);text-decoration:underline}
 .verdict-row{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
 .lead{margin-bottom:var(--space-6);color:var(--ink-secondary)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
@@ -26,7 +26,8 @@ import VerdictBadge from "../../../components/VerdictBadge.astro";
 .pills{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .panel h3{margin-top:0}
 .chipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
-.chipcard{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;padding:var(--space-panel);border:1px solid var(--rule);border-top:2px solid var(--rule-strong);border-radius:var(--radius-xs);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:var(--text-body);font-weight:var(--weight-body);line-height:var(--leading-body);text-align:left;cursor:pointer;appearance:none}
+.chipcard{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;padding:var(--space-panel);border:1px solid var(--rule);border-top:2px solid var(--rule-strong);border-radius:var(--radius-xs);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:var(--text-body);font-weight:var(--weight-body);line-height:var(--leading-body);text-align:left}
+.chipcard button{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;margin-top:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--rule);border-radius:var(--radius-xs);background:var(--canvas);color:var(--ink-secondary);font-family:var(--font-code);font-size:var(--text-caption);font-weight:var(--weight-medium);line-height:var(--leading-control);letter-spacing:var(--tracking-label);text-transform:uppercase;cursor:pointer}
 .chipcard:hover{border-color:var(--ink-muted)}
 .chipcard.selected{border-color:var(--signal);border-top-color:var(--signal);background:var(--signal-soft)}
 .chipcard h3{margin:0 0 var(--space-2)}
@@ -40,8 +41,7 @@ import VerdictBadge from "../../../components/VerdictBadge.astro";
 .kpi{display:flex;justify-content:space-between;gap:var(--space-4);width:100%;padding:var(--space-3) 0;border-top:1px solid var(--rule);font-size:var(--text-caption);line-height:var(--leading-control);color:var(--ink-secondary)}
 .kpi span{color:var(--ink-muted)}
 .kpi strong{text-align:right;color:var(--ink);font-family:var(--font-code);font-weight:var(--weight-strong)}
-.chip-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;min-block-size:36px;margin-top:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--rule);border-radius:var(--radius-xs);background:var(--canvas);color:var(--ink-secondary);font-family:var(--font-code);font-size:var(--text-caption);font-weight:var(--weight-medium);line-height:var(--leading-control);letter-spacing:var(--tracking-label);text-transform:uppercase}
-.chipcard.selected .chip-cta{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.chipcard.selected button{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .field label{display:block;margin-bottom:var(--space-2);color:var(--ink-muted);font-family:var(--font-code);font-size:var(--text-caption);font-weight:var(--weight-medium);line-height:var(--leading-control);letter-spacing:var(--tracking-label);text-transform:uppercase}
 .field select{width:100%;min-width:0;padding:var(--space-3) var(--space-4);border:1px solid var(--rule);border-radius:var(--radius-xs);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:var(--text-small);font-weight:var(--weight-medium);line-height:var(--leading-control)}
 .field select:focus{border-color:var(--signal)}
@@ -99,9 +99,9 @@ import VerdictBadge from "../../../components/VerdictBadge.astro";
 </div></section>
 
 <section><h2>三个当前档位</h2><div class="chipgrid" id="chipGrid">
-<button type="button" class="chipcard selected" data-key="m6"><h3>M6 · 12/12</h3><p>新一代 2nm 基础芯片</p><div class="schem"><i class="cpu"></i><i class="gpu"></i></div><div class="kpi"><span>带宽</span><strong>153–170 GB/s</strong></div><div class="kpi"><span>内存</span><strong>最高 32GB</strong></div><div class="kpi"><span>接口</span><strong>Thunderbolt 4</strong></div><div class="kpi"><span>香港教育价</span><strong>HK$6,499 起</strong></div><span class="chip-cta">作为 A</span></button>
-<button type="button" class="chipcard pro" data-key="p15"><h3>M5 Pro · 15/16</h3><p>Pro 入门档</p><div class="schem"><i class="cpu"></i><i class="gpu"></i></div><div class="kpi"><span>带宽</span><strong>307 GB/s</strong></div><div class="kpi"><span>内存</span><strong>24 / 48 / 64GB*</strong></div><div class="kpi"><span>接口</span><strong>Thunderbolt 5</strong></div><div class="kpi"><span>香港教育价</span><strong>HK$13,199 起</strong></div><span class="chip-cta">作为 A</span></button>
-<button type="button" class="chipcard pro" data-key="p18"><h3>M5 Pro · 18/20</h3><p>Pro 满血档</p><div class="schem"><i class="cpu"></i><i class="gpu"></i></div><div class="kpi"><span>带宽</span><strong>307 GB/s</strong></div><div class="kpi"><span>内存</span><strong>最高 64GB</strong></div><div class="kpi"><span>接口</span><strong>Thunderbolt 5</strong></div><div class="kpi"><span>价格</span><strong>自订配置</strong></div><span class="chip-cta">作为 A</span></button>
+<div class="chipcard selected" data-key="m6"><h3>M6 · 12/12</h3><p>新一代 2nm 基础芯片</p><div class="schem"><i class="cpu"></i><i class="gpu"></i></div><div class="kpi"><span>带宽</span><strong>153–170 GB/s</strong></div><div class="kpi"><span>内存</span><strong>最高 32GB</strong></div><div class="kpi"><span>接口</span><strong>Thunderbolt 4</strong></div><div class="kpi"><span>香港教育价</span><strong>HK$6,499 起</strong></div><button type="button">作为 A</button></div>
+<div class="chipcard pro" data-key="p15"><h3>M5 Pro · 15/16</h3><p>Pro 入门档</p><div class="schem"><i class="cpu"></i><i class="gpu"></i></div><div class="kpi"><span>带宽</span><strong>307 GB/s</strong></div><div class="kpi"><span>内存</span><strong>24 / 48 / 64GB*</strong></div><div class="kpi"><span>接口</span><strong>Thunderbolt 5</strong></div><div class="kpi"><span>香港教育价</span><strong>HK$13,199 起</strong></div><button type="button">作为 A</button></div>
+<div class="chipcard pro" data-key="p18"><h3>M5 Pro · 18/20</h3><p>Pro 满血档</p><div class="schem"><i class="cpu"></i><i class="gpu"></i></div><div class="kpi"><span>带宽</span><strong>307 GB/s</strong></div><div class="kpi"><span>内存</span><strong>最高 64GB</strong></div><div class="kpi"><span>接口</span><strong>Thunderbolt 5</strong></div><div class="kpi"><span>价格</span><strong>自订配置</strong></div><button type="button">作为 A</button></div>
 </div><div class="lab-note" style="margin-top:var(--space-4)">* 具体内存档位与芯片配置绑定。这里强调的是：M6 最高 32GB；M5 Pro 可以继续到 48/64GB。</div></section>
 
 <section><h2>选两档看升级买到了什么</h2><div class="panel">
@@ -139,6 +139,6 @@ import VerdictBadge from "../../../components/VerdictBadge.astro";
 const a=document.getElementById("a"),b=document.getElementById("b"),m6mem=document.getElementById("m6mem");const opts=Object.entries(d).map(([k,v])=>'<option value="'+k+'">'+v.n+'</option>').join("");a.innerHTML=opts;b.innerHTML=opts;a.value="m6";b.value="p15";
 function axes(x){return [["CPU",x.cpu,18],["GPU",x.gpu,20],["内存带宽",x.bw,307],["内存上限",x.mem,64]].map(v=>'<div class="axis"><span>'+v[0]+'</span><div class="bar"><i style="width:'+Math.round(v[1]/v[2]*100)+'%"></i></div><b>'+v[1]+(v[0].includes("带宽")?" GB/s":v[0].includes("内存")?" GB":"")+'</b></div>').join("")+'<div class="kpi"><span>Thunderbolt 峰值</span><strong>'+x.tb+'Gb/s</strong></div><div class="kpi"><span>Neural Engine</span><strong>'+x.ne+'</strong></div><div class="kpi"><span>香港教育价</span><strong>'+x.price+'</strong></div>'}
 function render(){d.m6.bw=Number(m6mem.value);const x=d[a.value],y=d[b.value];document.getElementById("na").textContent=x.n;document.getElementById("nb").textContent=y.n;document.getElementById("aa").innerHTML=axes(x);document.getElementById("ab").innerHTML=axes(y);const parts=[];parts.push("CPU "+x.cpu+"→"+y.cpu);parts.push("GPU "+x.gpu+"→"+y.gpu);parts.push("带宽 "+x.bw+"→"+y.bw+"GB/s");parts.push("内存上限 "+x.mem+"→"+y.mem+"GB");document.getElementById("dt").textContent=x.n+" → "+y.n;document.getElementById("dp").textContent=parts.join("；")+"。这不是“新一代 vs 老一代”的单轴比较，而是更新核心设计与更宽专业芯片之间的取舍。"}
-a.addEventListener("change",render);b.addEventListener("change",render);m6mem.addEventListener("change",render);document.getElementById("chipGrid").addEventListener("click",e=>{const c=e.target.closest(".chipcard");if(!c)return;a.value=c.dataset.key;document.querySelectorAll("#chipGrid .chipcard").forEach(x=>x.classList.toggle("selected",x===c));render()});render()})();
+a.addEventListener("change",render);b.addEventListener("change",render);m6mem.addEventListener("change",render);document.getElementById("chipGrid").addEventListener("click",e=>{const c=e.target.closest(".chipcard");if(!c||e.target.tagName!=="BUTTON")return;a.value=c.dataset.key;render()});render()})();
 </script>
 </SiteLayout>

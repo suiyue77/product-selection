@@ -61,7 +61,7 @@ const dateText=stock.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Number
 .filter-select{display:flex;align-items:center;gap:var(--space-3);font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-medium);color:var(--ink-muted);min-width:0}
 .filter-select select{border:1px solid var(--rule);border-radius:var(--radius-xs);padding:var(--space-3);min-height:40px;color:var(--ink);background:var(--surface);font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);max-width:100%;cursor:pointer}
 .active-filters{display:flex;flex-wrap:wrap;gap:var(--space-2);min-width:0}
-.active-filters button{border:1px solid var(--rule);border-radius:var(--radius-xs);background:var(--well);color:var(--ink);font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-medium);padding:var(--space-2) var(--space-3);cursor:pointer}
+.active-filters button{display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--rule);border-radius:var(--radius-xs);background:var(--well);color:var(--ink);font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-medium);padding:var(--space-2) var(--space-3);cursor:pointer}
 .purchase-caution{color:var(--ink-muted);font-size:var(--text-caption);line-height:var(--leading-body);margin:0 0 var(--space-4)}
 .purchase-results{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--space-5);align-items:start}
 .purchase-list,.map-panel{min-width:0}
@@ -75,12 +75,12 @@ const dateText=stock.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Number
 .shop-heading{grid-column:1/-1;display:flex;align-items:baseline;gap:var(--space-3)}
 .shop-heading .shop-top{flex-shrink:0}
 .shop-heading h3{margin:0;font-size:var(--text-lead);line-height:var(--leading-heading);overflow-wrap:anywhere}
-.number{background:var(--well);color:var(--signal);padding:var(--space-2) var(--space-3);border-radius:var(--radius-xs);font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-strong);font-variant-numeric:tabular-nums}
+.number{background:var(--well);color:var(--signal-text);padding:var(--space-2) var(--space-3);border-radius:var(--radius-xs);font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-strong);font-variant-numeric:tabular-nums}
 .category{color:var(--ink-muted);font-size:var(--text-caption);line-height:var(--leading-control)}
 .shop address{font-size:var(--text-caption);line-height:var(--leading-body);font-style:normal}
 .shop-location{grid-column:1;min-width:0;padding:var(--space-2) 0}
 .shop-location address{font-size:var(--text-small);line-height:var(--leading-body)}
-.mtr-note{color:var(--signal);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-medium);margin-top:var(--space-3)}
+.mtr-note{color:var(--signal-text);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-medium);margin-top:var(--space-3)}
 .shop-location .mtr-note{font-size:var(--text-caption);margin-top:var(--space-2)}
 .shop .info{font-size:var(--text-caption);line-height:var(--leading-body);color:var(--ink-muted);margin-top:var(--space-3)}
 .shop .info a{font-weight:var(--weight-heading);text-underline-offset:2px}
@@ -88,11 +88,11 @@ const dateText=stock.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Number
 .shop .actions a,.shop .actions button{border:1px solid var(--rule);border-radius:var(--radius-xs);padding:var(--space-3) var(--space-4);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-strong);text-decoration:none;cursor:pointer}
 .shop .actions a:hover,.shop .actions button:hover{border-color:var(--ink)}
 .purchase-list .shop .actions{grid-column:1;margin-top:0;gap:var(--space-2);align-items:center}
-.purchase-list .shop .actions a,.purchase-list .shop .actions button{font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-medium);border-radius:var(--radius-xs);padding:var(--space-3);min-height:34px}
-.purchase-list .shop .actions .contact-primary{border-color:var(--signal);color:var(--signal);font-weight:var(--weight-strong)}
+.purchase-list .shop .actions a,.purchase-list .shop .actions button{font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-medium);border-radius:var(--radius-xs);padding:var(--space-3);min-height:36px}
+.purchase-list .shop .actions .contact-primary{border-color:var(--signal);color:var(--signal-text);font-weight:var(--weight-strong)}
 .shop-details{grid-column:1/-1;padding-top:var(--space-2);border-top:1px solid var(--rule);margin-top:var(--space-2)}
-.shop-details summary{cursor:pointer;color:var(--ink-muted);font-size:var(--text-caption);line-height:var(--leading-control)}
-.shop-details summary:hover{color:var(--signal)}
+.shop-details summary{cursor:pointer;color:var(--ink-muted);font-size:var(--text-caption);line-height:var(--leading-control);min-height:36px;padding-block:var(--space-2)}
+.shop-details summary:hover{color:var(--signal-text)}
 .shop-details .category{display:block;margin-top:var(--space-3)}
 .shop-details .merchant-channels{padding-top:var(--space-3);margin-top:var(--space-3)}
 .merchant-channels{border-top:1px solid var(--rule);margin-top:var(--space-5);padding-top:var(--space-4)}
@@ -124,8 +124,8 @@ const dateText=stock.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Number
 .stock-state.in:before,.stock-state.candidate:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
 .branch-state,.stock-note,.stock-evidence{font-size:var(--text-caption);line-height:var(--leading-body);color:var(--ink-muted);margin-top:var(--space-3)}
 .stock-evidence{border-top:0;margin-top:var(--space-2);font-size:var(--text-caption)}
-.stock-evidence summary{cursor:pointer;color:var(--ink-muted);font-size:var(--text-caption);line-height:var(--leading-control)}
-.stock-evidence summary:hover{color:var(--signal)}
+.stock-evidence summary{cursor:pointer;color:var(--ink-muted);font-size:var(--text-caption);line-height:var(--leading-control);min-height:36px;padding-block:var(--space-2)}
+.stock-evidence summary:hover{color:var(--signal-text)}
 .stock-evidence p{margin-top:var(--space-2)}
 .evidence-links{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);margin-top:var(--space-2)}
 .evidence-links a{font-size:var(--text-caption);line-height:var(--leading-body)}
@@ -205,7 +205,7 @@ const dateText=stock.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Number
 .split .panel{margin-bottom:var(--space-5)}
 .lead-evidence,.reference-more{margin-top:var(--space-3);padding:var(--space-4) 0;border-top:1px solid var(--rule);font-size:var(--text-small);line-height:var(--leading-body)}
 .reference-more>summary,.lead-evidence>summary{cursor:pointer;color:var(--ink);font-size:var(--text-small);line-height:var(--leading-body);font-weight:var(--weight-strong)}
-.reference-more>summary:hover,.lead-evidence>summary:hover{color:var(--signal)}
+.reference-more>summary:hover,.lead-evidence>summary:hover{color:var(--signal-text)}
 .lead-body{margin-top:var(--space-3)}
 .lead-entry{margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--rule)}
 .lead-body p+p,.lead-entry p{margin-top:var(--space-2)}

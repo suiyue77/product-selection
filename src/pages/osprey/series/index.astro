@@ -47,14 +47,14 @@ import VerdictBadge from "../../../components/VerdictBadge.astro";
 .family{min-width:0;background:var(--surface);text-align:left;border:1px solid var(--rule);border-top:2px solid var(--rule-strong);border-radius:var(--radius-sm);padding:var(--space-5);min-height:174px;cursor:pointer;color:var(--ink);display:block;font-family:var(--font-body);font-size:var(--text-body);font-weight:var(--weight-body);line-height:var(--leading-body);transition:border-color 120ms ease,background-color 120ms ease}
 .family:hover{border-color:var(--ink)}
 .family[aria-pressed="true"]{border-color:var(--ink);background:var(--well)}
-.family .category{display:block;font-size:var(--text-caption);line-height:var(--leading-control);text-transform:uppercase;letter-spacing:var(--tracking-label);color:var(--signal);font-family:var(--font-code);font-weight:var(--weight-strong)}
+.family .category{display:block;font-size:var(--text-caption);line-height:var(--leading-control);text-transform:uppercase;letter-spacing:var(--tracking-label);color:var(--signal-text);font-family:var(--font-code);font-weight:var(--weight-strong)}
 .family .name{display:block;margin:var(--space-4) 0 var(--space-3);font-size:var(--text-title);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);font-weight:var(--weight-heading);overflow-wrap:anywhere}
 .family .tagline{display:block;color:var(--ink-secondary);font-size:var(--text-caption);line-height:var(--leading-body)}
 .family .from{display:flex;align-items:end;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--rule)}
 .family .from span{font-size:var(--text-caption);line-height:var(--leading-control);color:var(--ink-muted)}
 .family .from strong{font-weight:var(--weight-heading);font-size:var(--text-lead);line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);color:var(--ink);white-space:nowrap;font-family:var(--font-code);font-variant-numeric:tabular-nums}
 .detail{position:sticky;top:var(--space-9);background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--rule-strong);border-radius:var(--radius-sm);min-width:0;scroll-margin-top:var(--space-9);padding:var(--space-panel)}
-.detail .step{font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--signal)}
+.detail .step{font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--signal-text)}
 .detail h3{font-size:var(--text-section);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);margin:var(--space-3) 0 var(--space-4);overflow-wrap:anywhere}
 .detail .intro{font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-secondary);margin:0}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin:var(--space-5) 0 var(--space-6)}
@@ -68,7 +68,7 @@ import VerdictBadge from "../../../components/VerdictBadge.astro";
 .producthead{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4)}
 .product h5{flex:1 1 auto;min-width:0;font-size:var(--text-body);line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);margin:0;overflow-wrap:anywhere}
 .product .price{flex:0 0 auto;font-family:var(--font-code);font-variant-numeric:tabular-nums;font-size:var(--text-card);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);font-weight:var(--weight-heading);color:var(--ink);white-space:nowrap}
-.product .volume{font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);color:var(--signal);font-weight:var(--weight-strong);margin:var(--space-2) 0 var(--space-3)}
+.product .volume{font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);color:var(--signal-text);font-weight:var(--weight-strong);margin:var(--space-2) 0 var(--space-3)}
 .product p{font-size:var(--text-caption);line-height:var(--leading-reading);margin:0 0 var(--space-4);color:var(--ink-secondary)}
 .product a{font-size:var(--text-caption);line-height:var(--leading-body);font-weight:var(--weight-heading)}
 .detail-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4);border-top:1px solid var(--rule);padding-top:var(--space-5);margin-top:var(--space-3)}
