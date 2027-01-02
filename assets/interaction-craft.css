@@ -23,7 +23,7 @@
   min-block-size: 36px;
   padding: var(--space-3) var(--space-4);
   margin-inline: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-xs);
   text-decoration: none;
   transition: background-color var(--craft-duration) var(--craft-ease),
               color var(--craft-duration) var(--craft-ease);
@@ -83,7 +83,6 @@ a.card[href] .go, a.route[href] .go {
   }
   :where(.card[href],.route[href]):hover {
     border-color:color-mix(in srgb,var(--craft-accent) 33%,var(--rule));
-    box-shadow:0 12px 30px rgba(0,0,0,.055);
     text-decoration:none;
   }
   :where(.card[href],.route[href]):hover .go-arrow {
@@ -115,9 +114,6 @@ header nav a:active,.nav a:active {
 
 @media(prefers-color-scheme:dark) {
   :root { --craft-ring:color-mix(in srgb,var(--craft-accent) 55%,transparent); }
-}
-@media(prefers-color-scheme:dark) and (hover:hover) and (pointer:fine) {
-  :where(.card[href],.route[href]):hover { box-shadow:0 12px 28px rgba(0,0,0,.23); }
 }
 @media(prefers-reduced-motion:reduce) {
   :where(header nav a,.nav a,.card[href],.route[href],.go-arrow,button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button,.instrument-tab) {

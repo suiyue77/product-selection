@@ -1,6 +1,10 @@
 ---
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 import MainContent from "../../../components/MainContent.astro";
+import LabHeader from "../../../components/LabHeader.astro";
+import LabFooter from "../../../components/LabFooter.astro";
+import LabBreadcrumb from "../../../components/LabBreadcrumb.astro";
+import VerdictBadge from "../../../components/VerdictBadge.astro";
 import data from "../../../data/lululemon-hk-stores.json";
 import comparison from "../../../data/fleece-comparison.json";
 const dateText=data.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Number(m)+"月"+Number(d)+"日");
@@ -14,21 +18,30 @@ const target=comparison.target;
 <link rel="stylesheet" href="/assets/fleece.css">
 <script is:inline src="/assets/vendor/leaflet/leaflet.js" defer></script>
 </Fragment>
+<div class="lab-shell">
+<LabHeader currentPath={Astro.url.pathname} />
 <MainContent>
-<nav class="top"><a href="/fleece/">← 抓绒衣选购</a><a href="/">选购商品首页</a></nav>
-<section class="hero"><p class="eyebrow">香港门店 · 到店导购</p><h1>lululemon 香港门店地图</h1><p>13 个品牌官方列出的地点：11 家普通门店、1 家东荟城 Outlet、1 家机场禁区店。地图位置来自各店官网导航坐标。</p></section>
-<section class="panel"><h2>先查目标款，不要白跑</h2><p><strong>Sojourn 拉绒内里针织夹克 · {target.color} / {target.size} · {target.style}</strong></p><p>香港官网商品页显示售罄，但实体库存、价格和黑五活动未确认。建议先通过品牌客服查全港库存；Outlet 另问该款是否有货及具体折扣。机场店位于禁区，不作为普通逛店目的地。</p><p class="caption">{target.purchaseEvidence.markdownFinding} <a href={target.purchaseEvidence.markdownUrl}>官方减价筛选</a>。{target.purchaseEvidence.storeFinding}</p><details><summary>到店查询话术（尚未发送）</summary><p>你好，请问香港门店是否有 Sojourn Fleece-Lined Knit Jacket（LM3EW9S，香港商品编号 prod11570301）、Bone 骨白色、男款 L 码？请帮忙确认具体哪家门店现货、单件实际到手价、黑五优惠截止时间及退换货条件。谢谢！</p><p class="caption">{target.purchaseEvidence.returnsFinding} <a href={target.purchaseEvidence.returnsUrl}>官方退换货规则</a></p></details><div class="actions"><a class="primary" href="https://www.lululemon.com.hk/en-hk/content/contact-us/contact-us.html">香港官方客服</a><a href={target.url}>香港商品页</a><a href="#citygate">东荟城 Outlet</a></div></section>
+<div class="page-top">
+<LabBreadcrumb items={[{href:"/",label:"INDEX"},{href:"/fleece/",label:"01 FLEECE"},{label:"HONG KONG STORES"}]} />
+<nav class="page-links" aria-label="页面导航"><a href="/fleece/">← 抓绒衣选购</a><a href="/">← 选购商品</a></nav>
+</div>
+<section class="hero"><p class="eyebrow">香港门店 · 到店导购</p><h1>lululemon 香港门店地图</h1><p class="hero-meta"><time datetime={data.checkedAt}>{dateText}</time> 门店资料快照 · 11 家普通店 · 1 家 Outlet · 1 家机场禁区店</p><p>13 个品牌官方列出的地点：11 家普通门店、1 家东荟城 Outlet、1 家机场禁区店。地图位置来自各店官网导航坐标。</p>
+<div class="tldr" role="note" aria-label="结论速览"><span class="tldr-kicker">TL;DR</span><VerdictBadge level="warn" label="目标款 Sojourn 骨白 L：香港官网售罄" /><VerdictBadge level="neutral" label="实体门店库存与折扣待确认" /><VerdictBadge level="neutral" label="13 家门店：11 普通 · 1 Outlet · 1 机场禁区" /></div>
+</section>
+<section class="panel"><h2>先查目标款，不要白跑</h2><p><strong>Sojourn 拉绒内里针织夹克 · {target.color} / {target.size} · {target.style}</strong></p><p>香港官网商品页显示售罄，但实体库存、价格和黑五活动未确认。建议先通过品牌客服查全港库存；Outlet 另问该款是否有货及具体折扣。机场店位于禁区，不作为普通逛店目的地。</p><p class="caption lab-note">{target.purchaseEvidence.markdownFinding} <a href={target.purchaseEvidence.markdownUrl}>官方减价筛选</a>。{target.purchaseEvidence.storeFinding}</p><details class="quality-details"><summary>到店查询话术（尚未发送）</summary><p>你好，请问香港门店是否有 Sojourn Fleece-Lined Knit Jacket（LM3EW9S，香港商品编号 prod11570301）、Bone 骨白色、男款 L 码？请帮忙确认具体哪家门店现货、单件实际到手价、黑五优惠截止时间及退换货条件。谢谢！</p><p class="caption">{target.purchaseEvidence.returnsFinding} <a href={target.purchaseEvidence.returnsUrl}>官方退换货规则</a></p></details><div class="actions"><a class="primary" href="https://www.lululemon.com.hk/en-hk/content/contact-us/contact-us.html">香港官方客服</a><a href={target.url}>香港商品页</a><a href="#citygate">东荟城 Outlet</a></div></section>
 <section class="panel" id="map-panel"><h2>门店分布</h2><p class="caption"><time datetime={data.checkedAt}>{dateText}</time> 门店资料快照；地图不表示实时库存。绿：普通店；红：Outlet；棕：机场禁区。</p>
-<div class="choice-row" role="group" aria-label="地区或门店类型">{filters.map((f,i)=><button class="choice" type="button" data-region-filter={f.key} aria-pressed={i===0?"true":"false"}>{f.label}</button>)}</div>
+<div class="choice-row" role="group" aria-label="地区或门店类型">{filters.map((f,i)=><button class="choice instrument-tab" type="button" data-region-filter={f.key} aria-pressed={i===0?"true":"false"}>{f.label}</button>)}</div>
 <p id="store-count" aria-live="polite">共 {data.stores.length} 家门店</p>
 <div id="store-map" aria-label="香港 lululemon 地理地图"></div>
 <p id="map-status" class="map-status" role="status">地图加载中；下方列表独立可用。</p><p class="caption">{data.coordMethod} 底图来源：<a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。</p>
 </section>
 <section><h2>全部门店与联系方式</h2><p class="muted">点击定位在地图中放大，或打开地图导航。以下港铁站为邻近站，不承诺步行时间；营业时间与库存到店前再确认。</p>
 <div class="store-grid" id="store-list">{data.stores.map(s=><article class="card" id={s.id} data-store={s.id} data-region={s.region} data-kind={s.kind} data-lat={s.lat} data-lng={s.lng} data-number={s.number}>
-<p class="store-kind">{String(s.number).padStart(2,"0")} · {s.region} · {type[s.kind]}</p><h3>{s.name}</h3><address>{s.address}</address><p>港铁：{s.station} · {s.hours}</p><p class="status" data-status="unknown">Bone / L：库存及折扣待确认</p><div class="actions"><a href={"tel:+852"+s.phone}>+852 {s.phone.slice(0,4)} {s.phone.slice(4)}</a><button class="choice" type="button" data-locate={s.id}>地图定位</button><a href={"https://www.google.com/maps/dir/?api=1&destination="+s.lat+","+s.lng+"&travelmode=transit"}>港铁导航 ↗</a><a href={s.url}>官方门店 ↗</a></div></article>)}</div></section>
+<p class="store-kind">{String(s.number).padStart(2,"0")} · {s.region} · {type[s.kind]}</p><h3>{s.name}</h3><address>{s.address}</address><p class="store-meta">港铁：{s.station} · {s.hours}</p><p class="status" data-status="unknown">Bone / L：库存及折扣待确认</p><div class="actions"><a href={"tel:+852"+s.phone}>+852 {s.phone.slice(0,4)} {s.phone.slice(4)}</a><button class="choice instrument-tab" type="button" data-locate={s.id}>地图定位</button><a href={"https://www.google.com/maps/dir/?api=1&destination="+s.lat+","+s.lng+"&travelmode=transit"}>港铁导航 ↗</a><a href={s.url}>官方门店 ↗</a></div></article>)}</div></section>
 <section class="panel"><h2>资料来源</h2><p>门店全集与香港官网各店单独页面交叉核对；香港官网地址及 Get Directions 坐标优先。K11 是 MUSEA，不是 K11 Art Mall。时间采用门店详情而非将统一目录时段当作实时营业状态。</p><div class="actions"><a href={data.directory}>品牌官方门店名录</a><a href={data.locator}>香港官网门店查询</a><a href="/fleece/">返回抓绒衣比较</a></div></section>
 </MainContent>
+<LabFooter />
+</div>
 <script is:inline>
 document.addEventListener('DOMContentLoaded',()=>{
  const cards=[...document.querySelectorAll('[data-store]')], buttons=[...document.querySelectorAll('[data-region-filter]')], status=document.getElementById('map-status'), count=document.getElementById('store-count');

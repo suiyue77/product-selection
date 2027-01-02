@@ -38,9 +38,9 @@ const base=process.env.SITE_ORIGIN || 'http://127.0.0.1:4191';
           }
           if(route==='/' && width===1280){
              const go=await page.locator('a.card .go').evaluateAll(nodes=>nodes.map(n=>({y:n.getBoundingClientRect().y+scrollY, h:n.getBoundingClientRect().height})));
-             assert.equal(go.length,4,'four homepage action labels');
-             assert.ok(Math.abs(go[0].y-go[1].y)<1,'Mac/iPhone CTAs must align, '+JSON.stringify(go));
-             assert.ok(Math.abs(go[2].y-go[3].y)<1,'Osprey/Watch CTAs must align, '+JSON.stringify(go));
+             assert.equal(go.length,5,'five homepage action labels');
+             assert.ok(Math.abs(go[0].y-go[1].y)<1&&Math.abs(go[1].y-go[2].y)<1,'first dossier row CTAs must align, '+JSON.stringify(go));
+             assert.ok(Math.abs(go[3].y-go[4].y)<1,'second dossier row CTAs must align, '+JSON.stringify(go));
              const card=page.locator('a.card').first();
              const arrow=card.locator('.go-arrow');
              assert.equal(await arrow.count(),1);

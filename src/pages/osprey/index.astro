@@ -1,6 +1,10 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import MainContent from "../../components/MainContent.astro";
+import LabHeader from "../../components/LabHeader.astro";
+import LabFooter from "../../components/LabFooter.astro";
+import LabBreadcrumb from "../../components/LabBreadcrumb.astro";
+import VerdictBadge from "../../components/VerdictBadge.astro";
 import stock from "../../data/osprey-hk-stock.json";
 const stockDate=stock.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Number(m)+"月"+Number(d)+"日");
 ---
@@ -12,88 +16,90 @@ const stockDate=stock.checkedAt.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>"年"+Numbe
 <meta name="description" content="小鹰 Osprey 背包选购：先按日常、徒步、旅行或重装用途缩小候选型号，再核对尺寸、背负与价格。">
 <title>小鹰背包选购 · 选购商品</title>
 <style is:inline>
-:root{color-scheme:light;--bg:#f5f6f4;--card:#fff;--text:#202420;--muted:#626963;--line:#dfe4de;--green:#35674b;--soft:#eff5ef;--shadow:0 14px 48px rgba(25,54,35,.055)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text)}
-a{color:var(--green)}
-nav{padding:var(--space-6) 0;display:flex;justify-content:space-between;gap:var(--space-5);font-size:var(--text-caption);color:var(--muted)}
-nav a{text-decoration:none;font-weight:var(--weight-strong)}
-.eyebrow{text-transform:uppercase;color:var(--green)}
-.hero p{color:var(--muted);margin:0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;margin-bottom:var(--space-5);box-shadow:var(--shadow)}
-h2{margin:0 0 var(--space-3)}
-.panel>p{color:var(--muted);margin:0 0 var(--space-6);font-size:var(--text-small)}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
-.choice{background:transparent;text-align:left;border:1px solid var(--line);color:var(--text);border-radius:17px;padding:var(--space-6);cursor:pointer;min-height:124px;font:inherit;transition:.18s border-color,.18s background,.18s transform}
-.choice:hover{border-color:var(--green);transform:translateY(-2px)}
-.choice[aria-pressed="true"]{border:2px solid var(--green);background:var(--soft);padding:var(--space-6)}
-.choice strong{display:block;font-size:var(--text-lead);letter-spacing:var(--tracking-heading);margin-bottom:var(--space-3)}
-.choice span{font-size:var(--text-caption);color:var(--muted)}
-.result{scroll-margin-top:20px}
-.result .label{display:inline-block;background:var(--soft);border-radius:999px;padding:var(--space-2) var(--space-4);font-size:var(--text-caption);color:var(--green);font-weight:var(--weight-heading)}
-.model{font-size:var(--text-price);margin:var(--space-4) 0;letter-spacing:var(--tracking-tight)}
-.model-facts{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);padding:var(--space-5) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:var(--space-6) 0}
-dt{font-size:var(--text-caption);color:var(--muted)}dd{font-size:var(--text-body);font-weight:var(--weight-heading);margin:var(--space-2) 0 0}
-.actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-5)}
-.action{display:inline-flex;align-items:center;gap:var(--space-3);text-decoration:none;border-radius:999px;background:var(--green);color:white;padding:var(--space-4) var(--space-5);font-weight:var(--weight-heading);font-size:var(--text-small)}
-.action:hover{filter:brightness(.91)}
-.minor{font-size:var(--text-small);font-weight:var(--weight-strong)}
-.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3) var(--space-7)}
-.checklist label{display:flex;gap:var(--space-4);align-items:start;font-size:var(--text-small);color:var(--muted);padding:var(--space-3) 0}
-input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;margin-top:var(--space-2)}
-.foot{font-size:var(--text-caption);color:var(--muted);padding:var(--space-5) 0 var(--space-9)}
-.mode-nav{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);padding:0;margin:0 0 var(--space-5)}
-.mode{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:var(--space-6) var(--space-6);text-decoration:none;color:var(--text);min-width:0}
-.mode strong{font-size:var(--text-lead);display:block;letter-spacing:var(--tracking-heading)}
-.mode span{font-size:var(--text-caption);color:var(--muted);display:block;margin-top:var(--space-2)}
-.mode.active{background:var(--green);border-color:var(--green);color:white}
-.mode.active span{color:#e3eee6}
-.mode:hover{border-color:var(--green);text-decoration:none}
-@media(max-width:640px){.mode-nav{grid-template-columns:1fr;gap:var(--space-3)}.mode{padding:var(--space-5) var(--space-5)}}
-@media(prefers-color-scheme:dark){.mode.active{background:#315940;color:white}}
-[hidden]{display:none!important}
-@media(max-width:640px){.choices,.checklist{grid-template-columns:1fr}nav{padding:var(--space-6) 0}.model-facts{gap:var(--space-3)}}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111511;--card:#1d241e;--text:#f1f6f0;--muted:#c0ccc1;--line:#374339;--green:#8dd2a3;--soft:#263c2c;--shadow:none}.action{background:#9cd3ac;color:#142618}}
-/* Personal purchase criteria: keep distinct from unverified model suggestions. */
-.wishlist{scroll-margin-top:var(--space-6)}
-.wishlist .wish-lead{max-width:var(--width-reading)}
+.page-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-2) 0;font-size:var(--text-caption);line-height:var(--leading-control);color:var(--ink-muted)}
+.page-meta a{font-weight:var(--weight-medium)}
+.title-rule{border-top:2px solid var(--rule-strong);margin:0 0 var(--space-5)}
+.tldr{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin-top:var(--space-5);padding:var(--space-3) var(--space-4);border:1px solid var(--rule);border-left:3px solid var(--signal);border-radius:var(--radius-xs);background:var(--surface)}
+.tldr-label{font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ink)}
+.hero h1{margin-bottom:var(--space-4)}
+.hero > p{color:var(--ink-secondary)}
+.wishlist .lab-kicker{color:var(--signal)}
+.mode-nav{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);padding:0;margin:0 0 var(--space-6)}
+.mode{display:flex;flex-direction:column;gap:var(--space-2);background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--rule-strong);border-radius:var(--radius-sm);padding:var(--space-5);text-decoration:none;color:var(--ink);min-width:0;transition:border-color 120ms ease,background-color 120ms ease}
+.mode:hover{border-color:var(--ink);text-decoration:none}
+.mode strong{font-size:var(--text-lead);line-height:var(--leading-heading);font-weight:var(--weight-strong);letter-spacing:var(--tracking-heading);display:block;color:var(--ink)}
+.mode span{font-size:var(--text-caption);line-height:var(--leading-body);color:var(--ink-secondary);display:block}
+.mode.active{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.mode.active strong{color:var(--surface)}
+.mode.active span{color:color-mix(in srgb,var(--surface) 82%,var(--ink))}
+.wishlist{scroll-margin-top:var(--space-9)}
+.wishlist .wish-lead{max-width:var(--width-reading);font-size:var(--text-body);line-height:var(--leading-body);color:var(--ink-secondary)}
 .wish-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-4)}
-.wish-group{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:var(--space-5)}
-.wish-group.wish-must{background:var(--soft)}
-.wish-kicker{color:var(--green);font-size:var(--text-caption);font-weight:var(--weight-heading)}
+.wish-group{min-width:0;border:1px solid var(--rule);border-top:2px solid var(--rule-strong);border-radius:var(--radius-sm);background:var(--well);padding:var(--space-5)}
+.wish-group.wish-must{background:var(--signal-soft);border-top-color:var(--signal)}
+.wish-kicker{color:var(--signal);font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase}
 .wish-group h3,.wish-scenario h3{font-size:var(--text-title);line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);margin:var(--space-2) 0 var(--space-4)}
 .wish-list{list-style:none;padding:0;margin:0}
-.wish-list li+li{border-top:1px solid var(--line);margin-top:var(--space-4);padding-top:var(--space-4)}
-.wish-list strong{display:block;font-size:var(--text-body)}
-.wish-list span{display:block;color:var(--muted);font-size:var(--text-small);margin-top:var(--space-2)}
-.wish-scenario{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:var(--space-5);align-items:start;border:1px solid var(--line);border-radius:18px;padding:var(--space-5)}
+.wish-list li+li{border-top:1px solid var(--rule);margin-top:var(--space-4);padding-top:var(--space-4)}
+.wish-list strong{display:block;font-size:var(--text-body);line-height:var(--leading-body);font-weight:var(--weight-strong)}
+.wish-list span{display:block;color:var(--ink-muted);font-size:var(--text-small);line-height:var(--leading-body);margin-top:var(--space-2)}
+.wish-scenario{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:var(--space-5);align-items:start;border:1px solid var(--rule);border-radius:var(--radius-sm);background:var(--surface);padding:var(--space-5)}
 .wish-scenario h3{margin-bottom:0}
-.wish-scenario p{margin:0;color:var(--muted)}
-.wish-scenario strong{color:var(--text)}
-.wishlist .wish-note{color:var(--muted);font-size:var(--text-caption);margin:var(--space-4) 0 0}
+.wish-scenario p{margin:0;color:var(--ink-secondary);font-size:var(--text-body);line-height:var(--leading-body)}
+.wish-scenario strong{color:var(--ink)}
+.wishlist .wish-note{color:var(--ink-muted);font-size:var(--text-caption);line-height:var(--leading-body);margin:var(--space-4) 0 0}
+
+/* Hikelite model comparison: shared spec table, token-only styling. */
+.hikelite-comparison{scroll-margin-top:var(--space-9)}
+.hikelite-comparison .wish-group p{font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-secondary);margin:var(--space-3) 0 0}
+.hikelite-comparison .wish-group strong{color:var(--ink)}
+.hikelite-comparison .spec-table-wrap{margin:var(--space-5) 0}
+.hikelite-comparison .wish-note{font-size:var(--text-caption);line-height:var(--leading-body);color:var(--ink-muted);margin:var(--space-3) 0 var(--space-5)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.choice{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--space-2);min-block-size:0;padding:var(--space-5);text-align:left;text-transform:none;letter-spacing:var(--tracking-normal);font-family:var(--font-body);font-size:var(--text-body);font-weight:var(--weight-body);line-height:var(--leading-body);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--rule-strong);border-radius:var(--radius-sm)}
+.choice:hover:not([aria-pressed="true"]){border-color:var(--ink)}
+.choice[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.choice strong{display:block;font-size:var(--text-lead);line-height:var(--leading-heading);font-weight:var(--weight-heading);letter-spacing:var(--tracking-heading);margin:0}
+.choice span{font-size:var(--text-caption);line-height:var(--leading-body);color:var(--ink-muted)}
+.choice[aria-pressed="true"] span{color:color-mix(in srgb,var(--surface) 82%,var(--ink))}
+.result{scroll-margin-top:var(--space-9)}
+.result .label{display:inline-block;background:var(--signal-soft);border:1px solid color-mix(in srgb,var(--signal) 28%,var(--rule));border-radius:var(--radius-xs);padding:var(--space-2) var(--space-3);font-family:var(--font-code);font-size:var(--text-caption);line-height:var(--leading-control);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--signal);font-weight:var(--weight-strong)}
+.model{font-size:var(--text-price);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);margin:var(--space-4) 0;font-family:var(--font-code);color:var(--ink)}
+.result #reason{margin:0 0 var(--space-5);color:var(--ink-secondary);font-size:var(--text-body);line-height:var(--leading-body)}
+.model-facts{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);padding:var(--space-5) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:var(--space-6) 0}
+.result dt{font-size:var(--text-caption);line-height:var(--leading-control);color:var(--ink-muted);font-family:var(--font-code);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.result dd{font-size:var(--text-body);line-height:var(--leading-body);font-weight:var(--weight-strong);margin:var(--space-2) 0 0;color:var(--ink)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-4)}
+.action{display:inline-flex;align-items:center;gap:var(--space-3);text-decoration:none;border:1px solid var(--action);border-radius:var(--radius-xs);background:var(--action);color:var(--canvas);padding:var(--space-3) var(--space-5);font-size:var(--text-small);line-height:var(--leading-control);font-weight:var(--weight-strong)}
+.action:hover{background:var(--signal);border-color:var(--signal);color:var(--surface)}
+.minor{font-size:var(--text-small);line-height:var(--leading-body);font-weight:var(--weight-strong)}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3) var(--space-7)}
+.checklist label{display:flex;gap:var(--space-4);align-items:start;font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-secondary);padding:var(--space-3) 0}
+.checklist input[type="checkbox"]{accent-color:var(--signal);width:17px;height:17px;margin-top:var(--space-2)}
+.foot{font-size:var(--text-caption);line-height:var(--leading-body);color:var(--ink-muted);padding:var(--space-5) 0 var(--space-9);margin:0}
+[hidden]{display:none!important}
+@media(max-width:640px){.mode-nav{grid-template-columns:1fr;gap:var(--space-3)}.choices,.checklist{grid-template-columns:1fr}.model-facts{gap:var(--space-3)}}
 @media(max-width:700px){.wish-columns,.wish-scenario{grid-template-columns:1fr}.wish-group,.wish-scenario{padding:var(--space-4)}}
-
-
-/* Hikelite model comparison: preserve the shared page tokens and local scroll. */
-.hikelite-comparison{scroll-margin-top:var(--space-6)}
-.hikelite-comparison .wish-group p{margin:var(--space-3) 0 0;color:var(--muted);font-size:var(--text-small)}
-.hikelite-comparison .wish-group strong{color:var(--text)}
-.hikelite-matrix{overflow-x:auto;margin:var(--space-5) 0;max-width:100%;border:1px solid var(--line);border-radius:18px}
-.hikelite-matrix:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.hikelite-matrix table{border-collapse:collapse;width:100%;min-width:var(--width-table);font-size:var(--text-small);text-align:left}
-.hikelite-matrix th,.hikelite-matrix td{padding:var(--space-4);border-bottom:1px solid var(--line);vertical-align:top}
-.hikelite-matrix thead th{background:var(--soft);color:var(--text)}
-.hikelite-matrix tbody tr:last-child>*{border-bottom:0}
-.hikelite-comparison .wish-note{font-size:var(--text-caption);color:var(--muted);margin:var(--space-3) 0 var(--space-5)}
+@media(prefers-reduced-motion:reduce){.mode{transition:none}}
 </style>
 </Fragment>
 
+<div class="lab-shell">
+<LabHeader currentPath={Astro.url.pathname} />
 <MainContent>
-<nav aria-label="页面导航"><a href="/">← 选购商品</a><span>背包 · Osprey</span></nav>
+<LabBreadcrumb items={[{href:"/", label:"INDEX"}, {label:"02 OSPREY"}]} />
+<nav class="page-meta" aria-label="页面导航"><a href="/">← 选购商品</a><span>背包 · Osprey</span></nav>
 <section class="hero">
-<div class="eyebrow">新增品类 · OSPREY</div>
+<div class="lab-kicker">新增品类 · OSPREY</div>
 <h1>小鹰背包，怎么选？</h1>
+<div class="title-rule" aria-hidden="true"></div>
 <p>先明确我对背负、散热和日常容量的要求，再按用途或系列研究候选型号。选中候选不等于已经试背合格。</p>
+<div class="tldr" aria-label="选购结论摘要">
+<span class="tldr-label">TL;DR</span>
+<VerdictBadge level="neutral" label="先按用途缩小候选" />
+<VerdictBadge level="neutral" label="再按系列核对型号与价格" />
+<VerdictBadge level="warn" label="未试背合格前不直接下单" />
+</div>
 </section>
 <nav class="mode-nav" aria-label="小鹰背包选购方式与香港门店">
 <a class="mode active" href="/osprey/" aria-current="page"><strong>01 · 按用途选 ✓</strong><span>回答使用场景，找到一个值得研究的型号</span></a>
@@ -101,7 +107,7 @@ input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;margin-t
 <a class="mode" style="grid-column:1/-1" href="/osprey/hong-kong/"><strong>03 · 香港门店地图 ↗</strong><span>港铁油麻地／旺角／湾仔／铜锣湾 · 代理与经销门店地址、楼层及导航</span></a>
 </nav>
 <section class="panel wishlist" id="my-wishes" aria-labelledby="wish-heading">
-<div class="eyebrow">MY BACKPACK WISHLIST</div>
+<div class="lab-kicker">MY BACKPACK WISHLIST</div>
 <h2 id="wish-heading">我的愿望</h2>
 <p class="wish-lead">我想找一只真正适合城市通勤的背包：先满足舒适、透气和装电脑的底线，再考虑外观与容量。最近关注小鹰 Osprey、格里高利 Gregory，但品牌本身不是硬门槛。</p>
 <div class="wish-columns">
@@ -133,7 +139,7 @@ input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;margin-t
 </section>
 
 <section class="panel hikelite-comparison" id="hikelite-compare" aria-labelledby="hikelite-compare-heading">
-<div class="eyebrow">2026 S26 · RAVEN BLACK</div>
+<div class="lab-kicker">2026 S26 · RAVEN BLACK</div>
 <h2 id="hikelite-compare-heading">Hikelite 26 与 28，怎么选？</h2>
 <p><strong>核心差别不只是 2 L 容量，而是背负系统。</strong> 26 更轻；28 提供可调背长和更完整的承重腰带。两款都有悬空网背和支撑框架，最终舒适度仍要负重试背。</p>
 <div class="wish-columns">
@@ -152,21 +158,21 @@ input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;margin-t
 <p><a href="https://www.osprey.com/gb/hikelite-28-s26" target="_blank" rel="noopener noreferrer">28 官方规格及外观 ↗</a></p>
 </section>
 </div>
-<div class="hikelite-matrix" tabindex="0" role="region" aria-label="Hikelite 26 与 28 参数对比，可横向滚动">
-<table>
+<div class="spec-table-wrap" tabindex="0" role="region" aria-label="Hikelite 26 与 28 参数对比，可横向滚动">
+<table class="spec-table spec-table--wide">
 <thead><tr><th scope="col">对比项</th><th scope="col">Hikelite 26</th><th scope="col">Hikelite 28</th></tr></thead>
 <tbody>
-<tr><th scope="row">容量</th><td>26 L</td><td>28 L（+2 L，约 8%）</td></tr>
-<tr><th scope="row">空包重量</th><td>820 g</td><td>990 g（+170 g，约 21%）</td></tr>
-<tr><th scope="row">外部尺寸（高×宽×深）</th><td>50 × 30 × 27 cm</td><td>52 × 32 × 30 cm</td></tr>
-<tr><th scope="row">官方建议负重</th><td>2–9 kg</td><td>2–11 kg</td></tr>
+<tr><th scope="row">容量</th><td data-num>26 L</td><td data-num>28 L（+2 L，约 8%）</td></tr>
+<tr><th scope="row">空包重量</th><td data-num>820 g</td><td data-num>990 g（+170 g，约 21%）</td></tr>
+<tr><th scope="row">外部尺寸（高×宽×深）</th><td data-num>50 × 30 × 27 cm</td><td data-num>52 × 32 × 30 cm</td></tr>
+<tr><th scope="row">官方建议负重</th><td data-num>2–9 kg</td><td data-num>2–11 kg</td></tr>
 <tr><th scope="row">背长调节</th><td>官方未列滑动调节机构</td><td>滑动式背长调节</td></tr>
 <tr><th scope="row">腰带</th><td>织带＋衬垫侧翼</td><td>透气衬垫腰带、ErgoPull 收紧系统</td></tr>
 <tr><th scope="row">腰带口袋</th><td>官方未列腰带口袋</td><td>有</td></tr>
 <tr><th scope="row">透气背板 / 框架</th><td>AirSpeed / LightWire</td><td>AirSpeed / LightWire</td></tr>
 <tr><th scope="row">防雨罩</th><td>包含</td><td>包含</td></tr>
 <tr><th scope="row">主面料 / 底部</th><td>210D / 420D 再生尼龙</td><td>210D / 420D 再生尼龙</td></tr>
-<tr><th scope="row">HOWA 历史报价</th><td><a href={stock.stores.howa["26"].url} target="_blank" rel="noopener noreferrer">HK${stock.stores.howa["26"].price.toLocaleString("en-US")}</a></td><td><a href={stock.stores.howa["28"].url} target="_blank" rel="noopener noreferrer">HK${stock.stores.howa["28"].price.toLocaleString("en-US")}</a></td></tr>
+<tr><th scope="row">HOWA 历史报价</th><td data-num><a href={stock.stores.howa["26"].url} target="_blank" rel="noopener noreferrer">HK${stock.stores.howa["26"].price.toLocaleString("en-US")}</a></td><td data-num><a href={stock.stores.howa["28"].url} target="_blank" rel="noopener noreferrer">HK${stock.stores.howa["28"].price.toLocaleString("en-US")}</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -181,13 +187,13 @@ input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;margin-t
 <h2 id="scenario-heading">01 · 你主要拿它做什么？</h2>
 <p>点击一个最接近的场景。这里给的是开始比较的候选型号，不是未试背就能直接下单的结论。</p>
 <div class="choices" role="group" aria-label="选择背包主要使用场景">
-<button type="button" class="choice" data-choice="daily" aria-pressed="false"><strong>日常通勤 / 城市出行</strong><span>轻便、收纳、每天都愿意背</span></button>
-<button type="button" class="choice" data-choice="hike" aria-pressed="false"><strong>当天徒步 / 户外活动</strong><span>贴身稳定、补水与户外收纳</span></button>
-<button type="button" class="choice" data-choice="travel" aria-pressed="false"><strong>旅行 / 长途移动</strong><span>衣物、笔记本与行程收纳</span></button>
-<button type="button" class="choice" data-choice="trek" aria-pressed="false"><strong>多日徒步 / 重装</strong><span>背负支撑、睡袋与露营装备</span></button>
+<button type="button" class="choice instrument-tab" data-choice="daily" aria-pressed="false"><strong>日常通勤 / 城市出行</strong><span>轻便、收纳、每天都愿意背</span></button>
+<button type="button" class="choice instrument-tab" data-choice="hike" aria-pressed="false"><strong>当天徒步 / 户外活动</strong><span>贴身稳定、补水与户外收纳</span></button>
+<button type="button" class="choice instrument-tab" data-choice="travel" aria-pressed="false"><strong>旅行 / 长途移动</strong><span>衣物、笔记本与行程收纳</span></button>
+<button type="button" class="choice instrument-tab" data-choice="trek" aria-pressed="false"><strong>多日徒步 / 重装</strong><span>背负支撑、睡袋与露营装备</span></button>
 </div>
 </section>
-<section class="panel result" id="result" aria-live="polite" hidden>
+<section class="panel result instrument-panel" id="result" aria-live="polite" hidden>
 <div class="label">02 · 可优先研究的型号</div>
 <h2 class="model" id="model">—</h2>
 <p id="reason"></p>
@@ -214,6 +220,8 @@ input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;margin-t
 </section>
 <p class="foot">资料依据：Osprey 官方型号页面与 <a href="https://www.osprey.com/expert-advice/size-fit" target="_blank" rel="noopener noreferrer">Size &amp; Fit 指南</a>。容量随部分尺码变化；旅行随身行李限制依航司和航线而异。本站按用途页不预设购买地区；<a href="/osprey/series/">按系列页</a>提供单独标注日期的美国官网美元参考价格，不等于其他地区的实时成交价。</p>
 </MainContent>
+<LabFooter />
+</div>
 <script is:inline>
 "use strict";
 const choices={
