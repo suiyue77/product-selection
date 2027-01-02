@@ -19,6 +19,13 @@
   - Mac mini 芯片选择：/mac/mac-mini/
   - SSD 容量与速度：/mac/storage/
 
+## 选品 Skill 与案例库（Single Source of Truth）
+
+- **唯一完整 Skill 本体**：[`SKILL.md`](./SKILL.md)（已内置脱敏用户偏好画像、阿里电商选品与鉴伪 SOP、主动反向追问模块及案例速查索引）
+- **AI Studio / 外部 Agent 单链直读地址（Raw URL）**：
+  `https://raw.githubusercontent.com/suiyue77/product-selection/main/SKILL.md`
+- **脱敏选品与决策案例库**：[`docs/cases/README.md`](./docs/cases/README.md)
+
 ## 页面范围
 
 ### 抓绒衣
