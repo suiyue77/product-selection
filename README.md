@@ -25,6 +25,7 @@
 - **AI Studio / 外部 Agent 单链直读地址（Raw URL）**：
   `https://raw.githubusercontent.com/suiyue77/product-selection/main/SKILL.md`
 - **脱敏选品与决策案例库**：[`docs/cases/README.md`](./docs/cases/README.md)
+- **防混提示**：根目录 [`SKILL.md`](./SKILL.md) 是完整选品 Skill 本体；站点内的 [`agent/SKILL.md`](./agent/SKILL.md) 是由 `scripts/agent_reader.py` 生成的只读品类导航规约（`name: product-selection-reader`），两者不是同一份文件。
 
 ## 页面范围
 

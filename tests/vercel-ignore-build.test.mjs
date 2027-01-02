@@ -19,10 +19,10 @@ describe('Vercel production build skip contract', () => {
   });
 
   test('classifies only known non-deploy paths as skippable', () => {
-    for (const filePath of ['docs/dev/LATEST.md', 'e2e/site.spec.mjs', '.github/workflows/ci.yml', 'README.md', 'AGENTS.md']) {
+    for (const filePath of ['docs/dev/LATEST.md', 'e2e/site.spec.mjs', '.github/workflows/ci.yml', 'README.md', 'AGENTS.md', 'SKILL.md']) {
       assert.equal(isDeployRelevantPath(filePath), false, filePath);
     }
-    for (const filePath of ['src/pages/index.astro', 'assets/site.css', 'iphone/trade-in-guide/model.js', 'osprey/series/catalog.json', 'scripts/prepare-public.mjs', 'src/lib/site-files.mjs', 'astro.config.mjs', 'package.json', 'vercel.json']) {
+    for (const filePath of ['src/pages/index.astro', 'assets/site.css', 'iphone/trade-in-guide/model.js', 'osprey/series/catalog.json', 'scripts/prepare-public.mjs', 'src/lib/site-files.mjs', 'astro.config.mjs', 'package.json', 'vercel.json', 'agent/SKILL.md']) {
       assert.equal(isDeployRelevantPath(filePath), true, filePath);
     }
   });

@@ -94,7 +94,7 @@ function fillSelects(){
  if(A.value===B.value){B.value=Object.keys(chips).find(k=>legal(chips[k])&&k!==A.value)||A.value}
  render();
 }
-function axes(c,side){
+function axes(c){
  const bat=size===14?c.battery14:c.battery16;
  return [
   ["CPU 核心",c.cpu,18,c.cpu+" 核"],
@@ -114,7 +114,7 @@ function render(){
  document.getElementById("nameB").textContent=b.name;
  document.getElementById("priceA").textContent=money(size===14?a.price14:a.price16);
  document.getElementById("priceB").textContent=money(size===14?b.price14:b.price16);
- document.getElementById("axesA").innerHTML=axes(a,"A");document.getElementById("axesB").innerHTML=axes(b,"B");
+ document.getElementById("axesA").innerHTML=axes(a);document.getElementById("axesB").innerHTML=axes(b);
  const dc=b.cpu-a.cpu,dg=b.gpu-a.gpu,db=b.bw-a.bw,dm=b.memMax-a.memMax,dd=b.displays-a.displays,dmed=b.media-a.media;
  document.getElementById("deltaTitle").textContent=a.name+" → "+b.name;
  const parts=[];

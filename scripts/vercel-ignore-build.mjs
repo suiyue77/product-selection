@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const NON_DEPLOY_PREFIXES = ['docs/', 'e2e/', '.github/'];
-const NON_DEPLOY_FILES = new Set(['AGENTS.md', 'README.md']);
+const NON_DEPLOY_FILES = new Set(['AGENTS.md', 'README.md', 'SKILL.md']);
 const SHA_RE = /^[0-9a-f]{40}$/i;
 
 export function isDeployRelevantPath(filePath) {
