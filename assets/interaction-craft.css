@@ -1,16 +1,16 @@
 /* Interaction craft for the selection site.
- * Keep existing product-specific color/price/choice semantics intact.
+ * SPEC LAB accent is unified on --signal; card/choice/price semantics stay intact.
  * The action remains the same size on hover; only its surface changes.
  */
 :root {
-  --craft-accent: var(--accent, var(--blue, #06c));
+  --craft-accent: var(--signal);
   --craft-duration: 210ms;
   --craft-ease: cubic-bezier(.22,.72,.26,1);
   --craft-ring: color-mix(in srgb, var(--craft-accent) 46%, transparent);
 }
 :where(a,button,input,select,summary):focus-visible {
-  outline: 3px solid var(--craft-accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
 }
 .nav {
   gap: var(--space-4);
@@ -29,7 +29,7 @@
               color var(--craft-duration) var(--craft-ease);
 }
 :where(.card[href], .route[href]) {
-  border-color: var(--line, rgba(0,0,0,.08));
+  border-color: var(--rule);
   transition:
     color var(--craft-duration) var(--craft-ease),
     background-color var(--craft-duration) var(--craft-ease),
@@ -59,7 +59,7 @@ a.card[href] .go, a.route[href] .go {
   display:inline-grid;
   place-items:center;
   border-radius:999px;
-  border:1px solid var(--line, #d9d9de);
+  border:1px solid var(--rule);
   color:var(--craft-accent);
   font-size:var(--text-body);
   line-height:var(--leading-tight);
@@ -68,7 +68,7 @@ a.card[href] .go, a.route[href] .go {
              transform var(--craft-duration) var(--craft-ease),
              border-color var(--craft-duration) var(--craft-ease);
 }
-:where(button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button) {
+:where(button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button,.instrument-tab) {
   transition:
     background-color var(--craft-duration) var(--craft-ease),
     border-color var(--craft-duration) var(--craft-ease),
@@ -82,7 +82,7 @@ a.card[href] .go, a.route[href] .go {
     text-decoration:none;
   }
   :where(.card[href],.route[href]):hover {
-    border-color:color-mix(in srgb,var(--craft-accent) 33%,var(--line,#dadade));
+    border-color:color-mix(in srgb,var(--craft-accent) 33%,var(--rule));
     box-shadow:0 12px 30px rgba(0,0,0,.055);
     text-decoration:none;
   }
@@ -91,12 +91,12 @@ a.card[href] .go, a.route[href] .go {
     background-color:color-mix(in srgb,var(--craft-accent) 9%,transparent);
     transform:translateX(2px);
   }
-  :where(button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button):hover:not(:disabled):not(.active):not(.selected):not([aria-pressed="true"]):not([aria-selected="true"]):not([data-active="true"]) {
+  :where(button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button,.instrument-tab):hover:not(:disabled):not(.active):not(.selected):not([aria-pressed="true"]):not([aria-selected="true"]):not([data-active="true"]) {
     border-color:var(--craft-ring);
     box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--craft-accent) 14%,transparent);
   }
 }
-:where(button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button):active:not(:disabled) {
+:where(button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button,.instrument-tab):active:not(:disabled) {
   transform:scale(.985);
 }
 
@@ -104,7 +104,7 @@ a.card[href] .go, a.route[href] .go {
    An additional pressed surface gives cards and navigation non-hover feedback. */
 a.card[href]:active {
   border-color:var(--craft-ring);
-  background-color:color-mix(in srgb,var(--craft-accent) 6%,var(--card,#fff));
+  background-color:color-mix(in srgb,var(--craft-accent) 6%,var(--surface));
 }
 a.card[href]:active .go-arrow {
   background-color:color-mix(in srgb,var(--craft-accent) 12%,transparent);
@@ -120,12 +120,12 @@ header nav a:active,.nav a:active {
   :where(.card[href],.route[href]):hover { box-shadow:0 12px 28px rgba(0,0,0,.23); }
 }
 @media(prefers-reduced-motion:reduce) {
-  :where(header nav a,.nav a,.card[href],.route[href],.go-arrow,button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button) {
+  :where(header nav a,.nav a,.card[href],.route[href],.go-arrow,button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button,.instrument-tab) {
     transition:none !important;
     animation:none !important;
   }
-  :where(.card[href],.route[href],button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button):hover,
-  :where(.card[href],.route[href],button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button):active,
+  :where(.card[href],.route[href],button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button,.instrument-tab):hover,
+  :where(.card[href],.route[href],button.choice,button.filter,.tabs button,.mode[href],.path[href],.action[href],.buy[href],.tf2-pick,.secondary-button,.instrument-tab):active,
   .go-arrow {
     transform:none !important;
   }

@@ -1,0 +1,25 @@
+---
+interface Props {
+  index: string | number;
+  category: string;
+  title: string;
+  thesis: string;
+  href: string;
+  tags?: string[];
+}
+const { index, category, title, thesis, href, tags = [] } = Astro.props;
+---
+<a class="dossier-card card" href={href}>
+  <div class="dossier-kicker">
+    <span class="dossier-no">{index}</span>
+    <span>{category}</span>
+  </div>
+  <h2 class="dossier-title">{title}</h2>
+  <p class="dossier-thesis">{thesis}</p>
+  {tags.length > 0 && (
+    <ul class="dossier-tags">
+      {tags.map((tag) => <li><span class="dossier-tag">{tag}</span></li>)}
+    </ul>
+  )}
+  <span class="go dossier-open">OPEN <span class="go-arrow" aria-hidden="true">→</span></span>
+</a>
