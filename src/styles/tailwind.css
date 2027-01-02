@@ -6,7 +6,7 @@
 @source "../pages";
 /* Keep the core SPEC LAB utilities available to later page migrations even
    before every route consumes them in markup. */
-@source inline("bg-canvas bg-surface bg-well bg-hover bg-ink bg-signal bg-signal-soft bg-action text-ink text-ink-secondary text-ink-muted text-signal border-rule border-rule-strong border-ink border-signal font-sans font-mono rounded-xs rounded-sm rounded-md bg-verdict-go bg-verdict-go-bg border-verdict-go-border text-verdict-go bg-verdict-warn bg-verdict-warn-bg border-verdict-warn-border text-verdict-warn bg-verdict-stop bg-verdict-stop-bg border-verdict-stop-border text-verdict-stop");
+@source inline("bg-canvas bg-surface bg-well bg-hover bg-ink bg-signal bg-signal-soft bg-action text-ink text-ink-secondary text-ink-muted text-signal text-signal-text border-rule border-rule-strong border-ink border-signal font-sans font-mono rounded-xs rounded-sm rounded-md bg-verdict-go bg-verdict-go-bg border-verdict-go-border text-verdict-go bg-verdict-warn bg-verdict-warn-bg border-verdict-warn-border text-verdict-warn bg-verdict-stop bg-verdict-stop-bg border-verdict-stop-border text-verdict-stop");
 @theme inline {
   --spacing-ui-inset: var(--space-5);
   --spacing-ui-control: var(--space-control-block);
@@ -22,6 +22,7 @@
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-signal: var(--signal);
+  --color-signal-text: var(--signal-text);
   --color-signal-soft: var(--signal-soft);
   --color-action: var(--action);
   --color-verdict-go: var(--verdict-go);
@@ -38,7 +39,7 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-code);
 }
-.site-skip:focus{background:var(--surface);color:var(--ink);border:2px solid var(--signal);border-radius:var(--radius-sm);box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.site-skip:focus{background:var(--surface);color:var(--ink);border:2px solid var(--signal);border-radius:var(--radius-sm)}
 
 /* Radius utilities reference the assets/site.css tokens directly instead of
    re-declaring a conflicting --radius-* @theme key (which would emit a

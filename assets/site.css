@@ -68,7 +68,10 @@
 
   /* SPEC LAB colours — Archival Lab Neutrals / Signal (light).
      --ink-muted tuned from #76746D to #6D6B64: 4.93:1 on --canvas and
-     4.56:1 on --well (WCAG AA >= 4.5). */
+     4.56:1 on --well (WCAG AA >= 4.5).
+     --signal stays for non-text marks (fills, borders, focus rings);
+     --signal-text #B92E16 is the text-safe red: >=5.18:1 on --canvas,
+     --surface, --well, --hover and --signal-soft (WCAG AA >= 4.5). */
   --canvas: #F7F6F2;
   --surface: #FFFFFF;
   --well: #EFEDE7;
@@ -79,6 +82,7 @@
   --rule: #DDDAD1;
   --rule-strong: #141413;
   --signal: #D9381E;
+  --signal-text: #B92E16;
   --signal-soft: #FDECE9;
   --action: #141413;
   --verdict-go: #146C43;
@@ -106,6 +110,7 @@
     --rule: #35322D;
     --rule-strong: #E8E4DB;
     --signal: #FF6B52;
+    --signal-text: #FF6B52;
     --signal-soft: #3A1E18;
     --action: #F2F0EB;
     --verdict-go: #6BD69B;
@@ -219,7 +224,7 @@ main p { max-width: var(--width-reading); }
 }
 .lab-shell > main { flex: 1 0 auto; }
 .lab-shell :where(a) { color: var(--ink); text-underline-offset: 3px; }
-.lab-shell :where(a):hover { color: var(--signal); }
+.lab-shell :where(a):hover { color: var(--signal-text); }
 
 .lab-prose {
   max-width: var(--width-reading);
@@ -533,7 +538,7 @@ td[data-num], th[data-num] { text-align: right; white-space: nowrap; }
   text-transform: uppercase;
   text-underline-offset: 3px;
 }
-.lab-footer-links a:hover { color: var(--signal); }
+.lab-footer-links a:hover { color: var(--signal-text); }
 
 /* Dossier card: archival index card with heavy top rule. */
 .dossier-card {
@@ -574,7 +579,7 @@ td[data-num], th[data-num] { text-align: right; white-space: nowrap; }
   font-weight: var(--weight-strong);
   line-height: var(--leading-control);
   letter-spacing: var(--tracking-label);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 .dossier-title {
   margin: 0;
